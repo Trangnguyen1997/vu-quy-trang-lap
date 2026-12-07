@@ -359,7 +359,40 @@ module.exports = async (req, res) => {
         }
       }
 
-      // 4. Fallback FormSubmit AJAX (khi FormSubmit không bị lỗi 521)
+      // 4. ShipMyForm (miễn phí, không cần tạo key/biến môi trường, gửi thẳng tới từng email)
+      const shipResults = [];
+      for (const toEmail of recipients) {
+        try {
+          const shipRes = await postJson(
+            `https://shipmyform.com/to/${encodeURIComponent(toEmail)}`,
+            {
+              _subject: emailSubject,
+              name: guestName,
+              status: 'Đã bấm XÁC NHẬN THAM GIA',
+              time: nowFormatted,
+              invitation_url: invitationUrl
+            },
+            {
+              Origin: siteOrigin,
+              Referer: `${siteOrigin}/`
+            }
+          );
+          const ok =
+            shipRes.status >= 200 &&
+            shipRes.status < 300 &&
+            (!shipRes.json || shipRes.json.ok !== false);
+          shipResults.push({ to: toEmail, status: shipRes.status, ok, data: shipRes.json || shipRes.raw });
+        } catch (err) {
+          shipResults.push({ to: toEmail, ok: false, error: err.message });
+        }
+      }
+      if (shipResults.some((r) => r.ok)) {
+        res.statusCode = 200;
+        return res.end(JSON.stringify({ ok: true, provider: 'shipmyform', results: shipResults }));
+      }
+      providerErrors.push({ provider: 'shipmyform', results: shipResults });
+
+      // 5. Fallback FormSubmit AJAX (khi FormSubmit hoạt động trở lại)
       const attempts = [
         { to: 'trangnguyen2637@gmail.com', cc: 'lapsport95@gmail.com' },
         { to: 'lapsport95@gmail.com', cc: 'trangnguyen2637@gmail.com' }

@@ -2068,7 +2068,38 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        // 2. Fallback trực tiếp từ trình duyệt tới FormSubmit (không tự CC chính mình)
+        // 2. Fallback trực tiếp từ trình duyệt tới ShipMyForm (không cần key)
+        const shipRecipients = ['trangnguyen2637@gmail.com', 'lapsport95@gmail.com'];
+        let shipAnyOk = false;
+        for (const toEmail of shipRecipients) {
+            try {
+                const shipRes = await fetch(`https://shipmyform.com/to/${encodeURIComponent(toEmail)}`, {
+                    method: 'POST',
+                    referrerPolicy: 'origin',
+                    keepalive: true,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        _subject: `Xác Nhận Tham Dự Lễ Vu Quy: ${formattedName}`,
+                        name: formattedName,
+                        status: 'Đã bấm XÁC NHẬN THAM GIA',
+                        time: nowFormatted,
+                        invitation_url: window.location.href
+                    })
+                });
+                if (shipRes.ok) {
+                    shipAnyOk = true;
+                    console.log('RSVP email notification sent via ShipMyForm:', toEmail);
+                }
+            } catch (err) {
+                console.warn('ShipMyForm direct error:', toEmail, err);
+            }
+        }
+        if (shipAnyOk) return true;
+
+        // 3. Fallback cuối cùng tới FormSubmit (không tự CC chính mình)
         const attempts = [
             { to: 'trangnguyen2637@gmail.com', cc: 'lapsport95@gmail.com' },
             { to: 'lapsport95@gmail.com', cc: 'trangnguyen2637@gmail.com' }
