@@ -65,7 +65,7 @@ class SPAServer(http.server.SimpleHTTPRequestHandler):
 
         guest_name = extract_guest_name(self.path)
         master_url = "https://wedding-lap-trang.vercel.app"
-        og_image = f"{master_url}/images/og_preview_1200x900.jpg?v=12"
+        og_image = f"{master_url}/images/og_preview_1200x630.jpg?v=1"
         share_url = f"{master_url}{self.path}" if guest_name else master_url
 
         def get_wedding_relationship(name):
@@ -157,7 +157,7 @@ class SPAServer(http.server.SimpleHTTPRequestHandler):
         html = re.sub(r'<meta\s+property=["\']og:image["\'].*?>', f'<meta property="og:image" content="{og_image}">', html, flags=re.IGNORECASE)
         html = re.sub(r'<meta\s+property=["\']og:image:secure_url["\'].*?>', f'<meta property="og:image:secure_url" content="{og_image}">', html, flags=re.IGNORECASE)
         html = re.sub(r'<meta\s+property=["\']og:image:width["\'].*?>', '<meta property="og:image:width" content="1200">', html, flags=re.IGNORECASE)
-        html = re.sub(r'<meta\s+property=["\']og:image:height["\'].*?>', '<meta property="og:image:height" content="900">', html, flags=re.IGNORECASE)
+        html = re.sub(r'<meta\s+property=["\']og:image:height["\'].*?>', '<meta property="og:image:height" content="630">', html, flags=re.IGNORECASE)
         html = re.sub(r'<meta\s+name=["\']twitter:title["\'].*?>', f'<meta name="twitter:title" content="{page_title}">', html, flags=re.IGNORECASE)
         html = re.sub(r'<meta\s+name=["\']twitter:description["\'].*?>', f'<meta name="twitter:description" content="{share_desc}">', html, flags=re.IGNORECASE)
         html = re.sub(r'<meta\s+name=["\']twitter:image["\'].*?>', f'<meta name="twitter:image" content="{og_image}">', html, flags=re.IGNORECASE)

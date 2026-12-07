@@ -287,6 +287,13 @@ module.exports = async (req, res) => {
         </div>
       `;
 
+      const providerErrors = [];
+      const configured = {
+        gmail: Boolean(process.env.GMAIL_APP_PASSWORD),
+        web3forms: Boolean(process.env.WEB3FORMS_ACCESS_KEY || process.env.WEB3FORMS_ACCESS_KEY_2),
+        resend: Boolean(process.env.RESEND_API_KEY)
+      };
+
       // 1. Ưu tiên gửi trực tiếp qua Gmail SMTP nếu có GMAIL_APP_PASSWORD trên Vercel
       if (process.env.GMAIL_APP_PASSWORD) {
         try {
@@ -302,6 +309,7 @@ module.exports = async (req, res) => {
           return res.end(JSON.stringify({ ok: true, provider: 'gmail_smtp', to: recipients }));
         } catch (err) {
           console.error('Gmail SMTP failed:', err.message);
+          providerErrors.push({ provider: 'gmail_smtp', error: err.message });
         }
       }
 
@@ -394,7 +402,7 @@ module.exports = async (req, res) => {
       }
 
       res.statusCode = 200;
-      return res.end(JSON.stringify({ ok: false, provider: 'formsubmit', results }));
+      return res.end(JSON.stringify({ ok: false, provider: 'formsubmit', configured, providerErrors, results }));
     } catch (err) {
       res.statusCode = 500;
       return res.end(JSON.stringify({ ok: false, error: err.message }));
@@ -740,7 +748,7 @@ module.exports = async (req, res) => {
   const shareDesc = guestName
     ? `Trân trọng kính mời ${guestName} đến tham dự tiệc cưới ${pronoun}`
     : 'Trân trọng kính mời đến tham dự tiệc cưới của chúng tôi';
-  const ogImage = `${masterUrl}/images/og_preview_1200x900.jpg?v=12`;
+  const ogImage = `${masterUrl}/images/og_preview_1200x630.jpg?v=1`;
   const shareUrl = guestName ? `${masterUrl}${requestPath}` : masterUrl;
   const safeShareUrl = shareUrl.replace(/&/g, '&amp;');
   const safePageTitle = pageTitle.replace(/&/g, '&amp;');
@@ -757,7 +765,7 @@ module.exports = async (req, res) => {
   html = html.replace(/<meta\s+property=["']og:image["'].*?>/i, `<meta property="og:image" content="${ogImage}">`);
   html = html.replace(/<meta\s+property=["']og:image:secure_url["'].*?>/i, `<meta property="og:image:secure_url" content="${ogImage}">`);
   html = html.replace(/<meta\s+property=["']og:image:width["'].*?>/i, `<meta property="og:image:width" content="1200">`);
-  html = html.replace(/<meta\s+property=["']og:image:height["'].*?>/i, `<meta property="og:image:height" content="900">`);
+  html = html.replace(/<meta\s+property=["']og:image:height["'].*?>/i, `<meta property="og:image:height" content="630">`);
   html = html.replace(/<meta\s+name=["']twitter:title["'].*?>/i, `<meta name="twitter:title" content="${safePageTitle}">`);
   html = html.replace(/<meta\s+name=["']twitter:description["'].*?>/i, `<meta name="twitter:description" content="${safeShareDesc}">`);
   html = html.replace(/<meta\s+name=["']twitter:image["'].*?>/i, `<meta name="twitter:image" content="${ogImage}">`);
