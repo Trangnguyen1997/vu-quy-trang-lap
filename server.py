@@ -65,7 +65,7 @@ class SPAServer(http.server.SimpleHTTPRequestHandler):
 
         guest_name = extract_guest_name(self.path)
         master_url = "https://wedding-lap-trang.vercel.app"
-        og_image = f"{master_url}/images/og_preview_1200x900.jpg?v=10"
+        og_image = f"{master_url}/images/og_preview_1200x900.jpg?v=12"
         share_url = f"{master_url}{self.path}" if guest_name else master_url
 
         def get_wedding_relationship(name):

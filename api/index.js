@@ -740,7 +740,7 @@ module.exports = async (req, res) => {
   const shareDesc = guestName
     ? `Trân trọng kính mời ${guestName} đến tham dự tiệc cưới ${pronoun}`
     : 'Trân trọng kính mời đến tham dự tiệc cưới của chúng tôi';
-  const ogImage = `${masterUrl}/images/og_preview_1200x900.jpg?v=10`;
+  const ogImage = `${masterUrl}/images/og_preview_1200x900.jpg?v=12`;
   const shareUrl = guestName ? `${masterUrl}${requestPath}` : masterUrl;
   const safeShareUrl = shareUrl.replace(/&/g, '&amp;');
   const safePageTitle = pageTitle.replace(/&/g, '&amp;');
