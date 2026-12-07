@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const https = require('https');
+const tls = require('tls');
 
 let cachedHtml = null;
 
@@ -163,6 +164,98 @@ function postJson(urlStr, payload, extraHeaders = {}) {
   });
 }
 
+function sendViaGmailSmtp({ user, pass, toList, subject, htmlBody }) {
+  return new Promise((resolve, reject) => {
+    const cleanPass = String(pass || '').replace(/\s+/g, '');
+    const socket = tls.connect(
+      { host: 'smtp.gmail.com', port: 465, servername: 'smtp.gmail.com', timeout: 12000 },
+      () => {}
+    );
+    let buffer = '';
+    let resolver = null;
+
+    function nextReply() {
+      return new Promise((res, rej) => {
+        const tryParse = () => {
+          const lines = buffer.split('\r\n');
+          for (let i = 0; i < lines.length - 1; i++) {
+            const line = lines[i];
+            if (/^\d{3} /.test(line)) {
+              const full = lines.slice(0, i + 1).join('\r\n');
+              buffer = lines.slice(i + 1).join('\r\n');
+              return res({ code: parseInt(line.slice(0, 3), 10), text: full });
+            }
+          }
+          return false;
+        };
+        if (tryParse() !== false) return;
+        resolver = (err) => {
+          if (err) return rej(err);
+          if (tryParse() !== false) resolver = null;
+        };
+      });
+    }
+
+    socket.on('data', (chunk) => {
+      buffer += chunk.toString('utf8');
+      if (resolver) resolver();
+    });
+    socket.on('timeout', () => {
+      const err = new Error('SMTP timeout');
+      if (resolver) resolver(err);
+      socket.destroy();
+      reject(err);
+    });
+    socket.on('error', (err) => {
+      if (resolver) resolver(err);
+      reject(err);
+    });
+
+    async function cmd(line, expectedCode) {
+      if (line !== null) socket.write(line + '\r\n');
+      const rep = await nextReply();
+      if (expectedCode && rep.code !== expectedCode) {
+        throw new Error(`SMTP ${rep.code}: ${rep.text}`);
+      }
+      return rep;
+    }
+
+    (async () => {
+      try {
+        await cmd(null, 220);
+        await cmd('EHLO vu-quy-trang-lap.vercel.app', 250);
+        await cmd('AUTH LOGIN', 334);
+        await cmd(Buffer.from(user, 'utf8').toString('base64'), 334);
+        await cmd(Buffer.from(cleanPass, 'utf8').toString('base64'), 235);
+        await cmd(`MAIL FROM:<${user}>`, 250);
+        for (const rcpt of toList) {
+          await cmd(`RCPT TO:<${rcpt}>`, 250);
+        }
+        await cmd('DATA', 354);
+        const encodedSubject = `=?UTF-8?B?${Buffer.from(subject, 'utf8').toString('base64')}?=`;
+        const encodedBody = Buffer.from(htmlBody, 'utf8').toString('base64').replace(/.{1,76}/g, '$&\r\n');
+        const message = [
+          `From: =?UTF-8?B?${Buffer.from('Thiệp Cưới Văn Lập & Phương Trang', 'utf8').toString('base64')}?= <${user}>`,
+          `To: ${toList.join(', ')}`,
+          `Subject: ${encodedSubject}`,
+          'MIME-Version: 1.0',
+          'Content-Type: text/html; charset=UTF-8',
+          'Content-Transfer-Encoding: base64',
+          '',
+          encodedBody
+        ].join('\r\n');
+        await cmd(message + '\r\n.', 250);
+        try { await cmd('QUIT'); } catch (e) {}
+        socket.end();
+        resolve({ ok: true });
+      } catch (err) {
+        socket.destroy();
+        reject(err);
+      }
+    })();
+  });
+}
+
 module.exports = async (req, res) => {
   const reqUrl = req.url || '/';
   const cleanPath = reqUrl.split('?')[0];
@@ -182,24 +275,73 @@ module.exports = async (req, res) => {
       const siteOrigin = `${proto}://${host}`;
       const invitationUrl = String(body.invitationUrl || siteOrigin).slice(0, 500);
 
-      // 1. Nếu có cấu hình RESEND_API_KEY trên Vercel, gửi trực tiếp qua Resend API
+      const recipients = ['trangnguyen2637@gmail.com', 'lapsport95@gmail.com'];
+      const emailSubject = `Xác Nhận Tham Dự Lễ Vu Quy: ${guestName}`;
+      const emailHtml = `
+        <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+          <h2 style="color: #682b40;">Thông Báo Xác Nhận Tham Dự Tiệc Cưới</h2>
+          <p><strong>Khách mời:</strong> ${guestName}</p>
+          <p><strong>Trạng thái:</strong> Đã bấm XÁC NHẬN THAM GIA</p>
+          <p><strong>Thời gian xác nhận:</strong> ${nowFormatted}</p>
+          <p><strong>Link thiệp:</strong> <a href="${invitationUrl}">${invitationUrl}</a></p>
+        </div>
+      `;
+
+      // 1. Ưu tiên gửi trực tiếp qua Gmail SMTP nếu có GMAIL_APP_PASSWORD trên Vercel
+      if (process.env.GMAIL_APP_PASSWORD) {
+        try {
+          const gmailUser = process.env.GMAIL_USER || 'trangnguyen2637@gmail.com';
+          await sendViaGmailSmtp({
+            user: gmailUser,
+            pass: process.env.GMAIL_APP_PASSWORD,
+            toList: recipients,
+            subject: emailSubject,
+            htmlBody: emailHtml
+          });
+          res.statusCode = 200;
+          return res.end(JSON.stringify({ ok: true, provider: 'gmail_smtp', to: recipients }));
+        } catch (err) {
+          console.error('Gmail SMTP failed:', err.message);
+        }
+      }
+
+      // 2. Nếu có cấu hình WEB3FORMS_ACCESS_KEY trên Vercel, gửi qua Web3Forms (miễn phí, ổn định cao)
+      const web3Keys = [process.env.WEB3FORMS_ACCESS_KEY, process.env.WEB3FORMS_ACCESS_KEY_2].filter(Boolean);
+      if (web3Keys.length > 0) {
+        const w3Results = [];
+        for (const key of web3Keys) {
+          try {
+            const w3Res = await postJson('https://api.web3forms.com/submit', {
+              access_key: key,
+              subject: emailSubject,
+              from_name: 'Thiệp Cưới Văn Lập & Phương Trang',
+              'Khách mời': guestName,
+              'Trạng thái': 'Đã bấm XÁC NHẬN THAM GIA',
+              'Thời gian xác nhận': nowFormatted,
+              'Link thiệp gửi': invitationUrl
+            });
+            const ok = w3Res.status >= 200 && w3Res.status < 300 && w3Res.json && w3Res.json.success === true;
+            w3Results.push({ ok, status: w3Res.status, data: w3Res.json || w3Res.raw });
+          } catch (err) {
+            w3Results.push({ ok: false, error: err.message });
+          }
+        }
+        if (w3Results.some((r) => r.ok)) {
+          res.statusCode = 200;
+          return res.end(JSON.stringify({ ok: true, provider: 'web3forms', results: w3Results }));
+        }
+      }
+
+      // 3. Nếu có cấu hình RESEND_API_KEY trên Vercel, gửi trực tiếp qua Resend API
       if (process.env.RESEND_API_KEY) {
         const resendFrom = process.env.RESEND_FROM || 'Thiệp Cưới Văn Lập & Phương Trang <onboarding@resend.dev>';
         const resendRes = await postJson(
           'https://api.resend.com/emails',
           {
             from: resendFrom,
-            to: ['trangnguyen2637@gmail.com', 'lapsport95@gmail.com'],
-            subject: `Xác Nhận Tham Dự Lễ Vu Quy: ${guestName}`,
-            html: `
-              <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
-                <h2 style="color: #964c63;">Thông Báo Xác Nhận Tham Dự Tiệc Cưới</h2>
-                <p><strong>Khách mời:</strong> ${guestName}</p>
-                <p><strong>Trạng thái:</strong> Đã bấm XÁC NHẬN THAM GIA</p>
-                <p><strong>Thời gian xác nhận:</strong> ${nowFormatted}</p>
-                <p><strong>Link thiệp:</strong> <a href="${invitationUrl}">${invitationUrl}</a></p>
-              </div>
-            `
+            to: recipients,
+            subject: emailSubject,
+            html: emailHtml
           },
           { Authorization: `Bearer ${process.env.RESEND_API_KEY}` }
         );
@@ -209,7 +351,7 @@ module.exports = async (req, res) => {
         }
       }
 
-      // 2. Gửi qua FormSubmit AJAX (không tự CC chính mình để tránh bị chặn spam/rate-limit)
+      // 4. Fallback FormSubmit AJAX (khi FormSubmit không bị lỗi 521)
       const attempts = [
         { to: 'trangnguyen2637@gmail.com', cc: 'lapsport95@gmail.com' },
         { to: 'lapsport95@gmail.com', cc: 'trangnguyen2637@gmail.com' }
@@ -598,7 +740,7 @@ module.exports = async (req, res) => {
   const shareDesc = guestName
     ? `Trân trọng kính mời ${guestName} đến tham dự tiệc cưới ${pronoun}`
     : 'Trân trọng kính mời đến tham dự tiệc cưới của chúng tôi';
-  const ogImage = `${masterUrl}/images/og_preview_1200x900.jpg?v=7`;
+  const ogImage = `${masterUrl}/images/og_preview_1200x900.jpg?v=10`;
   const shareUrl = guestName ? `${masterUrl}${requestPath}` : masterUrl;
   const safeShareUrl = shareUrl.replace(/&/g, '&amp;');
   const safePageTitle = pageTitle.replace(/&/g, '&amp;');
