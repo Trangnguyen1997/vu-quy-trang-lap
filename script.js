@@ -475,7 +475,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             // Cập nhật tiêu đề trang và Open Graph meta tags đúng câu chữ người dùng yêu cầu:
-            const pageTitle = guestName ? `Phương Trang & Văn Lập • Kính Mời ${guestName}` : 'Phương Trang & Văn Lập';
+            const pageTitle = guestName ? `Văn Lập & Phương Trang • Kính Mời ${guestName}` : 'Văn Lập & Phương Trang';
             const inviteDesc = `Trân trọng kính mời ${guestName} đến tham dự tiệc cưới ${pronoun}`;
             document.title = pageTitle;
 
@@ -1999,43 +1999,93 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    function sendRsvpEmailNotification(guestName) {
+    function getRsvpStorageKey() {
+        const slug = (currentGuestName || window.location.pathname || 'default')
+            .toLowerCase()
+            .replace(/[^a-z0-9\u00C0-\u024F\u1E00-\u1EFF]+/gi, '_')
+            .slice(0, 80);
+        return `wedding_rsvp_vuquy_${slug}`;
+    }
+
+    async function sendFormSubmitDirect(toEmail, ccEmail, formattedName, nowFormatted) {
+        const payload = {
+            _subject: `Xác Nhận Tham Dự Lễ Vu Quy: ${formattedName}`,
+            _cc: ccEmail,
+            _captcha: 'false',
+            _template: 'table',
+            _url: window.location.href,
+            'Khách mời': formattedName,
+            'Trạng thái': 'Đã bấm XÁC NHẬN THAM GIA',
+            'Thời gian xác nhận': nowFormatted,
+            'Link thiệp gửi': window.location.href
+        };
+
+        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(toEmail)}`, {
+            method: 'POST',
+            referrerPolicy: 'origin',
+            keepalive: true,
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => null);
+        const ok = res.ok && data && (data.success === true || data.success === 'true');
+        return { ok, status: res.status, data };
+    }
+
+    async function sendRsvpEmailNotification(guestName) {
         const formattedName = guestName || (document.getElementById('rsvp-guest-name')?.textContent) || 'Khách Quý';
         const nowFormatted = new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
 
-        const payload = {
-            _subject: `🔔 Xác Nhận Tham Dự Tiệc Cưới: ${formattedName}`,
-            _cc: "lapsport95@gmail.com,trangnguyen2637@gmail.com",
-            "Khách mời": formattedName,
-            "Trạng thái": "Đã bấm XÁC NHẬN THAM GIA",
-            "Thời gian xác nhận": nowFormatted,
-            "Link thiệp gửi": window.location.href,
-            _captcha: "false",
-            _template: "table"
-        };
+        // 1. Ưu tiên gửi qua API nội bộ /api/rsvp (tránh lỗi CORS/chặn trên trình duyệt Zalo/Messenger/Safari)
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+            try {
+                const apiRes = await fetch('/api/rsvp', {
+                    method: 'POST',
+                    keepalive: true,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        guestName: formattedName,
+                        time: nowFormatted,
+                        invitationUrl: window.location.href
+                    })
+                });
+                if (apiRes.ok) {
+                    const apiData = await apiRes.json().catch(() => null);
+                    if (apiData && apiData.ok) {
+                        console.log('RSVP email notification sent via /api/rsvp:', apiData);
+                        return true;
+                    }
+                    console.warn('RSVP /api/rsvp did not confirm delivery, falling back to browser FormSubmit:', apiData);
+                }
+            } catch (err) {
+                console.warn('RSVP /api/rsvp unavailable, falling back to browser FormSubmit:', err);
+            }
+        }
 
-        const targets = [
-            'https://formsubmit.co/ajax/trangnguyen2637@gmail.com',
-            'https://formsubmit.co/ajax/lapsport95@gmail.com'
+        // 2. Fallback trực tiếp từ trình duyệt tới FormSubmit (không tự CC chính mình)
+        const attempts = [
+            { to: 'trangnguyen2637@gmail.com', cc: 'lapsport95@gmail.com' },
+            { to: 'lapsport95@gmail.com', cc: 'trangnguyen2637@gmail.com' }
         ];
-
-        targets.forEach(url => {
-            fetch(url, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify(payload)
-            })
-            .then(res => res.json())
-            .then(data => {
-                console.log('RSVP email notification sent:', url, data);
-            })
-            .catch(err => {
-                console.warn('Could not send RSVP email notification:', url, err);
-            });
-        });
+        for (const target of attempts) {
+            try {
+                const result = await sendFormSubmitDirect(target.to, target.cc, formattedName, nowFormatted);
+                if (result.ok) {
+                    console.log('RSVP email notification sent directly:', target.to, result.data);
+                    return true;
+                }
+                console.warn('FormSubmit response not successful:', target.to, result);
+            } catch (err) {
+                console.warn('Could not send RSVP email notification:', target.to, err);
+            }
+        }
+        return false;
     }
 
     function markRsvpConfirmed(showNotification = true) {
@@ -2063,7 +2113,7 @@ document.addEventListener('DOMContentLoaded', () => {
             rsvpSuccessBanner.style.display = 'block';
         }
         try {
-            localStorage.setItem('wedding_rsvp_status', 'confirmed');
+            localStorage.setItem(getRsvpStorageKey(), 'confirmed');
         } catch (e) {}
 
         if (showNotification) {
@@ -2072,9 +2122,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Khởi tạo trạng thái đã lưu trước đó nếu có
+    // Khởi tạo trạng thái đã lưu trước đó nếu có (theo từng khách mời)
     try {
-        if (localStorage.getItem('wedding_rsvp_status') === 'confirmed') {
+        if (localStorage.getItem(getRsvpStorageKey()) === 'confirmed') {
             markRsvpConfirmed(false);
         }
     } catch (e) {}

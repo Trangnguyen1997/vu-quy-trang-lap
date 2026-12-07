@@ -280,27 +280,27 @@ body::before {
 
 .invitation-lead {
     font-family: 'Montserrat', 'Playfair Display', sans-serif;
-    font-size: 1.05rem;
-    font-weight: 600;
-    color: #964c63;
-    letter-spacing: 4px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: #78656c;
+    letter-spacing: 3.6px;
     text-transform: uppercase;
-    line-height: 1.2;
-    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.65);
+    line-height: 1.25;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.75);
 }
 
-/* Tên khách mời: Không đóng khung, khác font chữ (font serif lãng mạn, nghiêng sang trọng) */
+/* Tên khách mời: Tông mận trầm sắc nét để nổi bật hẳn lên trên nền hồng phấn */
 .guest-name-text {
     display: inline-block;
     font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
     font-style: italic;
-    font-size: 1.7rem;
+    font-size: 1.72rem;
     font-weight: 700;
     letter-spacing: 0.5px;
-    line-height: 1.15;
-    margin-top: 2px;
-    color: #b4647c;
-    text-shadow: 0 1px 3px rgba(255, 255, 255, 0.85), 0 2px 8px rgba(150, 76, 99, 0.14);
+    line-height: 1.18;
+    margin-top: 3px;
+    color: #5e2238;
+    text-shadow: 0 1px 3px rgba(255, 255, 255, 0.9), 0 2px 8px rgba(94, 34, 56, 0.12);
     background: transparent;
     border: none;
     padding: 0;
@@ -310,14 +310,14 @@ body::before {
 
 .invitation-tail {
     font-family: 'Montserrat', 'Playfair Display', sans-serif;
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: #964c63;
-    letter-spacing: 3px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #78656c;
+    letter-spacing: 2.8px;
     text-transform: uppercase;
-    line-height: 1.2;
+    line-height: 1.25;
     margin-top: 4px;
-    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.65);
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.75);
 }
 
 /* Bì thư gấp 2 cánh hồng đậm 3D (3D Gatefold Envelope) */
@@ -910,29 +910,29 @@ body::before {
     z-index: 10;
 }
 
-/* Dòng chữ nhắc nhở bên dưới: CHẠM ĐỂ MỞ THIỆP (dùng Montserrat chuẩn dấu Tiếng Việt 100%) */
+/* Dòng chữ nhắc nhở bên dưới: CHẠM ĐỂ MỞ THIỆP (nhẹ nhàng, không lấn át tên cô dâu chú rể) */
 .bottom-action-text {
     font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: #964c63;
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: #8c6f79;
     letter-spacing: 3px;
     text-transform: uppercase;
     margin-top: 4px;
-    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.7);
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.75);
     user-select: none;
-    animation: textBreathe 2.4s ease-in-out infinite;
+    animation: textBreathe 2.6s ease-in-out infinite;
 }
 
 .outer-couple-names {
     font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
-    font-size: 1.25rem;
+    font-size: 1.28rem;
     font-weight: 700;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.6px;
     text-transform: uppercase;
-    color: #964c63;
-    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
-    margin-top: 2px;
+    color: #5a2236;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.85);
+    margin-top: 3px;
 }
 
 .outer-wedding-dates {
@@ -941,11 +941,11 @@ body::before {
     justify-content: center;
     gap: 10px;
     font-family: var(--font-sans);
-    font-size: 0.85rem;
-    font-weight: 600;
-    letter-spacing: 1.2px;
-    color: #b0657d;
-    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.7);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 1.1px;
+    color: #6b5b61;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.75);
     margin: 2px 0;
 }
 
@@ -954,9 +954,9 @@ body::before {
 }
 
 .outer-date-sep {
-    color: #d490a5;
+    color: #bfa9b1;
     font-weight: 400;
-    opacity: 0.85;
+    opacity: 0.9;
 }
 
 @media (max-width: 400px) {
@@ -3198,13 +3198,13 @@ body::before {
     width: 88%;
     max-width: 520px;
     margin: 0 auto;
-    background: linear-gradient(180deg, #FFFFFF 0%, #FDF6F8 100%);
+    background: #FFFFFF;
     border-radius: 16px;
     padding: 46px 32px 44px 32px;
-    border: 1px solid rgba(196, 120, 142, 0.32);
+    border: 1px solid rgba(154, 126, 136, 0.24);
     box-shadow: 
-        0 14px 36px rgba(158, 84, 107, 0.1),
-        0 2px 8px rgba(196, 120, 142, 0.08);
+        0 14px 36px rgba(82, 46, 59, 0.08),
+        0 2px 8px rgba(120, 88, 99, 0.06);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -3234,15 +3234,15 @@ body::before {
     }
 }
 
-/* 4 góc viền mảnh hồng phấn tinh tế */
+/* 4 góc viền mảnh trung tính sang trọng */
 .rsvp-corner {
     position: absolute;
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
     pointer-events: none;
-    border-color: #d89aac;
+    border-color: #cbb6bd;
     border-style: solid;
-    opacity: 0.55;
+    opacity: 0.6;
 }
 
 .rsvp-corner.top-left {
@@ -3279,8 +3279,8 @@ body::before {
 }
 
 .rsvp-crest-icon {
-    font-size: 1.7rem;
-    color: #d48ea4;
+    font-size: 1.55rem;
+    color: #b79aa4;
     filter: none;
 }
 
@@ -3289,7 +3289,7 @@ body::before {
     font-size: 1.45rem;
     font-weight: 700;
     letter-spacing: 2.2px;
-    color: #964c63;
+    color: #682b40;
     margin-bottom: 12px;
     text-transform: uppercase;
 }
@@ -3300,26 +3300,26 @@ body::before {
     align-items: center;
     justify-content: center;
     gap: 12px;
-    margin-bottom: 16px;
+    margin-bottom: 18px;
     width: 100%;
 }
 
 .rsvp-div-line {
     width: 50px;
     height: 1px;
-    background: linear-gradient(90deg, transparent, #d89aac, transparent);
+    background: linear-gradient(90deg, transparent, #cbb5bd, transparent);
 }
 
 .rsvp-div-gem {
-    color: #d48ea4;
-    font-size: 0.85rem;
+    color: #b79aa4;
+    font-size: 0.82rem;
 }
 
 /* Dòng kính gửi tên khách */
 .rsvp-greeting-line {
     font-family: var(--font-serif-body);
-    font-size: 1.12rem;
-    color: #964c63;
+    font-size: 1.1rem;
+    color: #5b4f54;
     margin-bottom: 14px;
     display: flex;
     align-items: center;
@@ -3331,20 +3331,20 @@ body::before {
 .rsvp-guest-highlight {
     font-family: var(--font-serif-body);
     font-weight: 700;
-    color: #964c63;
-    background: #FDF1F5;
+    color: #682b40;
+    background: #FAF6F7;
     padding: 3px 14px;
     border-radius: 20px;
-    border: 1px solid rgba(196, 120, 142, 0.35);
+    border: 1px solid rgba(154, 126, 136, 0.28);
     letter-spacing: 0.3px;
 }
 
-/* Đoạn mô tả theo yêu cầu */
+/* Đoạn mô tả trung tính dịu mắt */
 .rsvp-description-text {
     font-family: var(--font-serif-body);
     font-style: italic;
-    font-size: 1.04rem;
-    color: #a96a7d;
+    font-size: 1.03rem;
+    color: #5f5559;
     margin: 0 auto 26px auto;
     max-width: 440px;
     line-height: 1.65;
@@ -3361,9 +3361,9 @@ body::before {
 
 .rsvp-confirm-btn {
     position: relative;
-    background: linear-gradient(135deg, #cf849a 0%, #b06279 100%);
+    background: linear-gradient(135deg, #984b64 0%, #7a344c 100%);
     color: #FFFFFF;
-    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
     border-radius: 50px;
     padding: 14px 36px;
     min-width: 245px;
@@ -3373,7 +3373,7 @@ body::before {
     font-weight: 700;
     letter-spacing: 1.6px;
     text-transform: uppercase;
-    box-shadow: 0 8px 22px rgba(158, 84, 107, 0.28);
+    box-shadow: 0 8px 22px rgba(122, 52, 76, 0.26);
     transition: all 0.3s ease;
     overflow: hidden;
     user-select: none;
@@ -3387,9 +3387,9 @@ body::before {
 
 .rsvp-confirm-btn:not(.is-confirmed):hover {
     animation-play-state: paused;
-    background: linear-gradient(135deg, #d891a6 0%, #ba6c83 100%);
+    background: linear-gradient(135deg, #a6556f 0%, #863c55 100%);
     transform: translateY(-2px) scale(1.02);
-    box-shadow: 0 12px 26px rgba(158, 84, 107, 0.38);
+    box-shadow: 0 12px 26px rgba(122, 52, 76, 0.34);
 }
 
 .rsvp-confirm-btn:active {
@@ -3527,21 +3527,21 @@ body::before {
 .rsvp-presence-text {
     font-family: var(--font-serif-body);
     font-style: italic;
-    font-size: 1.02rem;
-    color: #a96a7d;
-    margin-top: 16px;
+    font-size: 1rem;
+    color: #6b6065;
+    margin-top: 14px;
     line-height: 1.55;
     text-align: center;
 }
 
 .rsvp-presence-guest {
     font-weight: 700;
-    color: #964c63;
+    color: #682b40;
     font-style: normal;
-    background: #FDF1F5;
-    padding: 1px 10px;
-    border-radius: 14px;
-    border: 1px solid rgba(196, 120, 142, 0.35);
+    background: transparent;
+    padding: 0 2px;
+    border-radius: 0;
+    border: none;
 }
 
 /* ==========================================================================
@@ -3583,8 +3583,8 @@ body::before {
     z-index: 10;
     background: #FFFFFF;
     border-radius: 22px;
-    border: 1.5px solid rgba(196, 120, 142, 0.38);
-    box-shadow: 0 24px 60px rgba(92, 44, 60, 0.25);
+    border: 1px solid rgba(154, 126, 136, 0.28);
+    box-shadow: 0 24px 60px rgba(68, 34, 46, 0.22);
     padding: 36px 26px 30px 26px;
     max-width: 460px;
     width: 100%;
@@ -3604,7 +3604,7 @@ body::before {
     background: transparent;
     border: none;
     font-size: 2.1rem;
-    color: #c4788e;
+    color: #96878d;
     cursor: pointer;
     line-height: 1;
     padding: 4px;
@@ -3613,7 +3613,7 @@ body::before {
 
 .rsvp-modal-close:hover {
     transform: scale(1.18);
-    color: #964c63;
+    color: #682b40;
 }
 
 .rsvp-modal-icon-wrap {
@@ -3625,13 +3625,13 @@ body::before {
 .rsvp-modal-ring {
     width: 72px;
     height: 72px;
-    background: linear-gradient(135deg, #cf849a 0%, #b06279 100%);
-    border: 2px solid #f2cad7;
+    background: linear-gradient(135deg, #984b64 0%, #7a344c 100%);
+    border: 2px solid #ecd4dc;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 10px 22px rgba(158, 84, 107, 0.28);
+    box-shadow: 0 10px 22px rgba(122, 52, 76, 0.24);
     animation: ringPulse 1.8s infinite ease-in-out;
 }
 
@@ -3651,12 +3651,12 @@ body::before {
     font-size: 1.5rem;
     font-weight: 700;
     letter-spacing: 1.6px;
-    color: #964c63;
+    color: #682b40;
     margin-bottom: 8px;
 }
 
 .rsvp-modal-decor {
-    color: #d89aac;
+    color: #bfa8b0;
     font-size: 0.95rem;
     letter-spacing: 4px;
     margin-bottom: 16px;
@@ -3664,30 +3664,30 @@ body::before {
 
 .rsvp-modal-p {
     font-family: var(--font-serif-body);
-    font-size: 1.1rem;
-    color: #7a4455;
+    font-size: 1.08rem;
+    color: #4a4044;
     line-height: 1.6;
     margin-bottom: 12px;
 }
 
 .rsvp-modal-p strong {
-    color: #964c63;
+    color: #682b40;
 }
 
 .rsvp-modal-sub {
     font-family: var(--font-serif-body);
     font-style: italic;
-    font-size: 0.98rem;
-    color: #a96a7d;
+    font-size: 0.96rem;
+    color: #74676c;
     line-height: 1.55;
     margin-bottom: 24px;
     padding: 0 10px;
 }
 
 .rsvp-modal-done-btn {
-    background: linear-gradient(135deg, #cf849a 0%, #b06279 100%);
+    background: linear-gradient(135deg, #984b64 0%, #7a344c 100%);
     color: #FFFFFF;
-    border: 1.5px solid rgba(255, 255, 255, 0.5);
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
     border-radius: 50px;
     padding: 12px 38px;
     font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
@@ -3695,21 +3695,21 @@ body::before {
     font-weight: 700;
     letter-spacing: 1.6px;
     cursor: pointer;
-    box-shadow: 0 8px 18px rgba(158, 84, 107, 0.25);
+    box-shadow: 0 8px 18px rgba(122, 52, 76, 0.24);
     transition: all 0.25s ease;
 }
 
 .rsvp-modal-done-btn:hover {
-    background: #9e546b;
+    background: #682b40;
     color: #FFFFFF;
     transform: translateY(-2px);
-    box-shadow: 0 10px 22px rgba(158, 84, 107, 0.35);
+    box-shadow: 0 10px 22px rgba(104, 43, 64, 0.34);
 }
 
 /* Biểu tượng và nút trong Modal Confirm trước khi xác nhận */
 .rsvp-confirm-ring {
-    background: linear-gradient(135deg, #cf849a 0%, #b06279 100%);
-    box-shadow: 0 10px 22px rgba(158, 84, 107, 0.28);
+    background: linear-gradient(135deg, #984b64 0%, #7a344c 100%);
+    box-shadow: 0 10px 22px rgba(122, 52, 76, 0.24);
 }
 
 .rsvp-modal-question-svg {
@@ -3728,9 +3728,9 @@ body::before {
 }
 
 .rsvp-modal-cancel-btn {
-    background: #FDF4F7;
-    color: #964c63;
-    border: 1.5px solid rgba(196, 120, 142, 0.45);
+    background: #F6F4F5;
+    color: #5b5054;
+    border: 1.5px solid #d6ccd0;
     border-radius: 50px;
     padding: 12px 28px;
     font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
@@ -3742,16 +3742,16 @@ body::before {
 }
 
 .rsvp-modal-cancel-btn:hover {
-    background: #f8e4eb;
-    color: #7d3c50;
+    background: #ECE7E9;
+    color: #3f3539;
     transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgba(158, 84, 107, 0.14);
+    box-shadow: 0 6px 14px rgba(80, 60, 68, 0.12);
 }
 
 .rsvp-modal-agree-btn {
-    background: linear-gradient(135deg, #cf849a 0%, #b06279 100%);
+    background: linear-gradient(135deg, #984b64 0%, #7a344c 100%);
     color: #FFFFFF;
-    border: 1.5px solid rgba(255, 255, 255, 0.5);
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
     border-radius: 50px;
     padding: 12px 32px;
     font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
@@ -3759,15 +3759,15 @@ body::before {
     font-weight: 700;
     letter-spacing: 1.6px;
     cursor: pointer;
-    box-shadow: 0 8px 18px rgba(158, 84, 107, 0.26);
+    box-shadow: 0 8px 18px rgba(122, 52, 76, 0.24);
     transition: all 0.25s ease;
 }
 
 .rsvp-modal-agree-btn:hover {
-    background: #9e546b;
+    background: #682b40;
     color: #FFFFFF;
     transform: translateY(-2px);
-    box-shadow: 0 10px 22px rgba(158, 84, 107, 0.36);
+    box-shadow: 0 10px 22px rgba(104, 43, 64, 0.34);
 }
 
 @media (max-width: 480px) {
@@ -3835,8 +3835,8 @@ body::before {
 }
 
 .footer-crest {
-    font-size: 1.8rem;
-    color: #d48ea4;
+    font-size: 1.6rem;
+    color: #b59ca4;
     margin-bottom: 10px;
     opacity: 0;
     transform: scale(0.3) rotate(-90deg);
@@ -3852,16 +3852,20 @@ body::before {
 
 .footer-thank-text {
     font-family: var(--font-serif-title);
-    font-size: 1.15rem;
+    font-size: 1.08rem;
+    font-weight: 600;
     letter-spacing: 2px;
-    color: #964c63;
-    margin-bottom: 8px;
+    color: #5c5055;
+    margin-bottom: 10px;
     opacity: 0;
     transform: translateY(-18px);
     filter: blur(4px);
     transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
                 transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
                 filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.footer-thank-text #footer-guest-name {
+    color: #682b40;
 }
 .wedding-footer .footer-thank-text.in-view,
 .wedding-footer.in-view .footer-thank-text {
@@ -3874,9 +3878,10 @@ body::before {
 .footer-names {
     font-family: var(--font-serif-body);
     font-style: italic;
-    font-size: 1.45rem;
-    color: #c4788e;
-    margin-bottom: 4px;
+    font-weight: 600;
+    font-size: 1.5rem;
+    color: #5e2339;
+    margin-bottom: 6px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -3907,6 +3912,7 @@ body::before {
 /* Dấu & phóng to ở giữa */
 .wedding-footer .footer-amp {
     display: inline-block;
+    color: #a67a8a;
     opacity: 0;
     transform: scale(0.2);
     transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
@@ -3945,7 +3951,7 @@ body::before {
     font-family: var(--font-serif-royal);
     font-size: 0.9rem;
     letter-spacing: 1px;
-    color: var(--text-burgundy-light);
+    color: #78696e;
     margin-bottom: 24px;
     opacity: 0;
     transition: opacity 0.8s ease, letter-spacing 0.8s ease;
@@ -3958,12 +3964,12 @@ body::before {
 }
 
 .reopen-card-btn {
-    background: rgba(255, 255, 255, 0.78);
-    border: 1.5px solid #d48ea4;
-    color: #964c63;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1.2px solid #cbbdc2;
+    color: #5a4e53;
     font-family: var(--font-sans);
-    font-size: 0.75rem;
-    font-weight: 700;
+    font-size: 0.74rem;
+    font-weight: 600;
     letter-spacing: 2px;
     padding: 10px 24px;
     border-radius: 25px;
@@ -3972,6 +3978,7 @@ body::before {
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    box-shadow: 0 4px 12px rgba(80, 58, 66, 0.08);
     opacity: 0;
     transform: translateY(20px) scale(0.92);
 }
@@ -3983,9 +3990,9 @@ body::before {
 }
 
 .reopen-card-btn:hover {
-    background: #c4788e;
+    background: #682b40;
     color: #FFFFFF;
-    border-color: #c4788e;
+    border-color: #682b40;
 }
 
 /* ==========================================================================

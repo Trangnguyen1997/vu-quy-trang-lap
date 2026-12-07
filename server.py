@@ -65,7 +65,7 @@ class SPAServer(http.server.SimpleHTTPRequestHandler):
 
         guest_name = extract_guest_name(self.path)
         master_url = "https://wedding-lap-trang.vercel.app"
-        og_image = f"{master_url}/images/og_preview_1200x900.jpg"
+        og_image = f"{master_url}/images/og_preview_1200x900.jpg?v=7"
         share_url = f"{master_url}{self.path}" if guest_name else master_url
 
         def get_wedding_relationship(name):
@@ -141,11 +141,11 @@ class SPAServer(http.server.SimpleHTTPRequestHandler):
         if guest_name:
             rel = get_wedding_relationship(guest_name)
             pronoun = rel["of_couple"]
-            page_title = f"Phương Trang & Văn Lập • Kính Mời {guest_name}"
+            page_title = f"Văn Lập & Phương Trang • Kính Mời {guest_name}"
             share_desc = f"Trân trọng kính mời {guest_name} đến tham dự tiệc cưới {pronoun}"
         else:
             rel = get_wedding_relationship("")
-            page_title = "Phương Trang & Văn Lập"
+            page_title = "Văn Lập & Phương Trang"
             share_desc = "Trân trọng kính mời đến tham dự tiệc cưới của chúng tôi"
 
         # Thay thế metadata

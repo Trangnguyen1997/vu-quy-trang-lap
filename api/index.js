@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const https = require('https');
 
 let cachedHtml = null;
 
@@ -94,9 +95,169 @@ function extractGuestName(req) {
   return '';
 }
 
-module.exports = (req, res) => {
+function readRequestBody(req) {
+  return new Promise((resolve) => {
+    if (req.body && typeof req.body === 'object') {
+      return resolve(req.body);
+    }
+    if (typeof req.body === 'string') {
+      try {
+        return resolve(JSON.parse(req.body));
+      } catch (e) {
+        return resolve({});
+      }
+    }
+    let raw = '';
+    req.on('data', (chunk) => {
+      raw += chunk;
+      if (raw.length > 65536) req.destroy();
+    });
+    req.on('end', () => {
+      try {
+        resolve(raw ? JSON.parse(raw) : {});
+      } catch (e) {
+        resolve({});
+      }
+    });
+    req.on('error', () => resolve({}));
+  });
+}
+
+function postJson(urlStr, payload, extraHeaders = {}) {
+  return new Promise((resolve, reject) => {
+    const parsed = new URL(urlStr);
+    const body = JSON.stringify(payload);
+    const req = https.request(
+      {
+        hostname: parsed.hostname,
+        port: parsed.port || 443,
+        path: parsed.pathname + parsed.search,
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Accept': 'application/json',
+          'Content-Length': Buffer.byteLength(body),
+          'User-Agent': 'Mozilla/5.0 (compatible; WeddingInvitationRSVP/1.0)',
+          ...extraHeaders
+        },
+        timeout: 12000
+      },
+      (resp) => {
+        let data = '';
+        resp.on('data', (chunk) => (data += chunk));
+        resp.on('end', () => {
+          let json = null;
+          try {
+            json = JSON.parse(data);
+          } catch (e) {}
+          resolve({ status: resp.statusCode || 0, json, raw: data });
+        });
+      }
+    );
+    req.on('timeout', () => {
+      req.destroy(new Error('Request timeout'));
+    });
+    req.on('error', reject);
+    req.write(body);
+    req.end();
+  });
+}
+
+module.exports = async (req, res) => {
   const reqUrl = req.url || '/';
   const cleanPath = reqUrl.split('?')[0];
+
+  // API nhận xác nhận tham dự (RSVP) và gửi email thông báo server-side (tránh lỗi CORS/Zalo/Safari)
+  if ((cleanPath === '/api/rsvp' || cleanPath === '/rsvp') && req.method === 'POST') {
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-store');
+    try {
+      const body = await readRequestBody(req);
+      const guestName = String(body.guestName || 'Khách Quý').trim().slice(0, 160);
+      const nowFormatted = String(
+        body.time || new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })
+      ).slice(0, 120);
+      const host = (req.headers && (req.headers['x-forwarded-host'] || req.headers.host)) || 'vu-quy-trang-lap.vercel.app';
+      const proto = (req.headers && req.headers['x-forwarded-proto'] ? String(req.headers['x-forwarded-proto']).split(',')[0].trim() : 'https');
+      const siteOrigin = `${proto}://${host}`;
+      const invitationUrl = String(body.invitationUrl || siteOrigin).slice(0, 500);
+
+      // 1. Nếu có cấu hình RESEND_API_KEY trên Vercel, gửi trực tiếp qua Resend API
+      if (process.env.RESEND_API_KEY) {
+        const resendFrom = process.env.RESEND_FROM || 'Thiệp Cưới Văn Lập & Phương Trang <onboarding@resend.dev>';
+        const resendRes = await postJson(
+          'https://api.resend.com/emails',
+          {
+            from: resendFrom,
+            to: ['trangnguyen2637@gmail.com', 'lapsport95@gmail.com'],
+            subject: `Xác Nhận Tham Dự Lễ Vu Quy: ${guestName}`,
+            html: `
+              <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+                <h2 style="color: #964c63;">Thông Báo Xác Nhận Tham Dự Tiệc Cưới</h2>
+                <p><strong>Khách mời:</strong> ${guestName}</p>
+                <p><strong>Trạng thái:</strong> Đã bấm XÁC NHẬN THAM GIA</p>
+                <p><strong>Thời gian xác nhận:</strong> ${nowFormatted}</p>
+                <p><strong>Link thiệp:</strong> <a href="${invitationUrl}">${invitationUrl}</a></p>
+              </div>
+            `
+          },
+          { Authorization: `Bearer ${process.env.RESEND_API_KEY}` }
+        );
+        if (resendRes.status >= 200 && resendRes.status < 300) {
+          res.statusCode = 200;
+          return res.end(JSON.stringify({ ok: true, provider: 'resend', data: resendRes.json }));
+        }
+      }
+
+      // 2. Gửi qua FormSubmit AJAX (không tự CC chính mình để tránh bị chặn spam/rate-limit)
+      const attempts = [
+        { to: 'trangnguyen2637@gmail.com', cc: 'lapsport95@gmail.com' },
+        { to: 'lapsport95@gmail.com', cc: 'trangnguyen2637@gmail.com' }
+      ];
+      const results = [];
+      for (const target of attempts) {
+        const payload = {
+          _subject: `Xác Nhận Tham Dự Lễ Vu Quy: ${guestName}`,
+          _cc: target.cc,
+          _captcha: 'false',
+          _template: 'table',
+          _url: invitationUrl,
+          'Khách mời': guestName,
+          'Trạng thái': 'Đã bấm XÁC NHẬN THAM GIA',
+          'Thời gian xác nhận': nowFormatted,
+          'Link thiệp gửi': invitationUrl
+        };
+        try {
+          const fsRes = await postJson(
+            `https://formsubmit.co/ajax/${encodeURIComponent(target.to)}`,
+            payload,
+            {
+              Origin: siteOrigin,
+              Referer: `${siteOrigin}/`
+            }
+          );
+          const succeeded =
+            fsRes.status >= 200 &&
+            fsRes.status < 300 &&
+            fsRes.json &&
+            (fsRes.json.success === true || fsRes.json.success === 'true');
+          results.push({ to: target.to, status: fsRes.status, ok: succeeded, data: fsRes.json || fsRes.raw });
+          if (succeeded) {
+            res.statusCode = 200;
+            return res.end(JSON.stringify({ ok: true, provider: 'formsubmit', results }));
+          }
+        } catch (err) {
+          results.push({ to: target.to, ok: false, error: err.message });
+        }
+      }
+
+      res.statusCode = 200;
+      return res.end(JSON.stringify({ ok: false, provider: 'formsubmit', results }));
+    } catch (err) {
+      res.statusCode = 500;
+      return res.end(JSON.stringify({ ok: false, error: err.message }));
+    }
+  }
 
   // Fallback an toàn: Đảm bảo style.css và script.js luôn trả về đúng MIME type kể cả khi có query string ?v=
   if (cleanPath === '/style.css') {
@@ -429,15 +590,15 @@ module.exports = (req, res) => {
     return getWeddingRelationship(name).ofCouple;
   }
 
-  const masterUrl = 'https://wedding-lap-trang.vercel.app';
+  const masterUrl = baseUrl;
   const guestName = extractGuestName(req);
   const rel = getWeddingRelationship(guestName);
   const pronoun = rel.ofCouple;
-  const pageTitle = guestName ? `Phương Trang & Văn Lập • Kính Mời ${guestName}` : 'Phương Trang & Văn Lập';
+  const pageTitle = guestName ? `Văn Lập & Phương Trang • Kính Mời ${guestName}` : 'Văn Lập & Phương Trang';
   const shareDesc = guestName
     ? `Trân trọng kính mời ${guestName} đến tham dự tiệc cưới ${pronoun}`
     : 'Trân trọng kính mời đến tham dự tiệc cưới của chúng tôi';
-  const ogImage = `${masterUrl}/images/og_preview_1200x900.jpg`;
+  const ogImage = `${masterUrl}/images/og_preview_1200x900.jpg?v=7`;
   const shareUrl = guestName ? `${masterUrl}${requestPath}` : masterUrl;
   const safeShareUrl = shareUrl.replace(/&/g, '&amp;');
   const safePageTitle = pageTitle.replace(/&/g, '&amp;');
