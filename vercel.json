@@ -1,0 +1,13 @@
+{
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "{index.html,style.css,script.js}"
+    }
+  },
+  "routes": [
+    { "src": "^/images/(.*)$", "dest": "/images/$1" },
+    { "src": "^/audio/(.*)$", "dest": "/audio/$1" },
+    { "src": "^/(style\\.css|script\\.js|favicon\\.ico|robots\\.txt|404\\.html)(\\?.*)?$", "dest": "/$1" },
+    { "src": "^/(.*)$", "dest": "/api/index.js" }
+  ]
+}

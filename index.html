@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="vi" prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb#">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phương Trang & Văn Lập</title>
+    <meta name="description" content="Trân trọng kính mời đến tham dự tiệc cưới của chúng tôi">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://wedding-lap-trang.vercel.app">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://wedding-lap-trang.vercel.app">
+    <meta property="og:site_name" content="Phương Trang & Văn Lập">
+    <meta property="og:locale" content="vi_VN">
+    <meta property="og:title" content="Phương Trang & Văn Lập">
+    <meta property="og:description" content="Trân trọng kính mời đến tham dự tiệc cưới của chúng tôi">
+    <meta property="og:image" content="https://wedding-lap-trang.vercel.app/images/og_preview_1200x900.jpg">
+    <meta property="og:image:secure_url" content="https://wedding-lap-trang.vercel.app/images/og_preview_1200x900.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="900">
+    <meta property="og:image:alt" content="Ảnh cưới Phương Trang & Văn Lập">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Phương Trang & Văn Lập">
+    <meta name="twitter:description" content="Trân trọng kính mời đến tham dự tiệc cưới của chúng tôi">
+    <meta name="twitter:image" content="https://wedding-lap-trang.vercel.app/images/og_preview_1200x900.jpg">
+
+    <!-- Google Fonts: Luxury Serif & Modern Editorial -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Dancing+Script:wght@600;700&family=Cinzel:wght@400;600;700;800;900&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=The+Nautigal:wght@400;700&family=Viaoda+Libre:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Preload critical envelope images for instant rendering on slow connections -->
+    <link rel="preload" as="image" href="images/flap_left_pink.jpg?v=2">
+    <link rel="preload" as="image" href="images/flap_right_pink.jpg?v=2">
+    <link rel="preload" as="image" href="images/royal_tied_bow_pink.png?v=2">
+    <link rel="preload" as="image" href="images/horizontal_ribbon_band_pink.png?v=2">
+    <link rel="preload" as="image" href="images/minimalism_pink_envelope_bg.webp">
+    <link rel="preload" as="image" href="images/minimalism_pink_envelope_cover.webp">
+    <link rel="preload" as="image" href="images/SDN04466.jpg">
+    <link rel="preload" as="image" href="images/bg_minimalism_paper.webp">
+    <link rel="preload" as="image" href="images/minimalism_pink_flower_tl.webp">
+    <link rel="preload" as="image" href="images/minimalism_pink_flower_right.webp">
+    <link rel="preload" as="image" href="images/minimalism_pink_flower_wm.webp">
+    <link rel="preload" as="image" href="images/minimalism_pink_villa.webp">
+
+    <!-- Swiper 3D Bundle CSS -->
+    <link rel="stylesheet" href="libs/swiper-bundle.min.css">
+    <link rel="stylesheet" href="style.css?v=20261208_07">
+</head>
+<body>
+
+    <!-- HIỆU ỨNG HOA RƠI / BỤI VÀNG LUNG LINH -->
+    <canvas id="sparkles-canvas"></canvas>
+
+    <!-- NÚT BẬT/TẮT NHẠC CƯỚI: VÁY CƯỚI - ERIK -->
+    <button id="music-toggle" class="music-btn" title="Bật/Tắt nhạc: Váy Cưới - ERIK" aria-label="Bật/Tắt nhạc: Váy Cưới - ERIK">
+        <div class="music-disc">
+            <!-- Icon nốt nhạc khi TẮT nhạc -->
+            <svg viewBox="0 0 24 24" class="music-icon note-icon" fill="currentColor">
+                <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+            </svg>
+
+            <!-- Thanh sóng nhạc chạy chạy khi ĐANG PHÁT nhạc (chính xác theo ảnh mẫu) -->
+            <div class="sound-wave-bars" aria-hidden="true">
+                <span class="sw-bar bar-1"></span>
+                <span class="sw-bar bar-2"></span>
+                <span class="sw-bar bar-3"></span>
+                <span class="sw-bar bar-4"></span>
+            </div>
+        </div>
+        <span class="music-tooltip">Một đời</span>
+    </button>
+
+    <!-- AUDIO PLAYER -->
+    <audio id="local-audio" loop preload="auto">
+        <source src="audio/mot_doi.mp3" type="audio/mpeg">
+    </audio>
+
+
+    <!-- ==================== MÀN HÌNH BÌ THƯ GẤP CHÍNH XÁC THEO MẪU ==================== -->
+    <div id="envelope-wrapper">
+        <div class="envelope-outer-bg"></div>
+
+        <div class="gatefold-container" id="gatefold-container">
+            
+            <!-- Chữ phía trên thiệp: TRÂN TRỌNG KÍNH MỜI & TÊN KHÁCH MỜI -->
+            <div class="top-invitation-text" id="top-invitation-text">
+                <span class="invitation-lead">TRÂN TRỌNG KÍNH MỜI</span>
+                <span class="guest-name-text" id="guest-name-outer" style="display: none;"></span>
+            </div>
+
+            <!-- Bì thư nơ lụa đỏ mận 3D (3D Gatefold Envelope) -->
+            <div class="gatefold-envelope" id="gatefold-envelope">
+                
+                <!-- Tên khách dự phòng cho API router -->
+                <span class="ic-guest-name" id="inside-guest-name" style="display: none;"></span>
+
+                <!-- THIỆP SAVE THE DATE NẰM BÊN TRONG BÌ THƯ (ĐỒNG NHẤT 100% VỚI SAVE THE DATE BÊN NGOÀI - MINIMALISM TÍM) -->
+                <div class="envelope-inside-card inside-save-the-date-card" id="envelope-inside-photo" title="Chạm để mở thiệp cưới">
+                    <!-- Lớp nền minimalism hồng (giấy trắng + hoa hồng phấn + biệt thự phác họa mờ) -->
+                    <img src="images/minimalism_pink_flower_right.webp" alt="" aria-hidden="true" class="std-inside-bg-wm">
+                    <img src="images/minimalism_pink_villa.webp" alt="" aria-hidden="true" class="std-inside-bg-villa">
+                    <img src="images/minimalism_pink_flower_tl.webp" alt="" aria-hidden="true" class="std-inside-bg-flower-tl">
+                    <img src="images/minimalism_pink_flower_right.webp" alt="" aria-hidden="true" class="std-inside-bg-flower-right">
+
+                    <!-- Dòng chữ tiêu đề: SAVE THE DATE -->
+                    <p class="std-inside-title">SAVE THE DATE</p>
+
+                    <!-- Khối phong bì hồng chứa ảnh cưới nghiêng trái -12.31 độ & hoa hồng phấn góc phải -->
+                    <div class="std-inside-envelope-box">
+                        <img src="images/minimalism_pink_envelope_bg.webp" alt="" aria-hidden="true" class="std-inside-env-bg">
+                        <div class="std-inside-photo-container">
+                            <div class="std-inside-photo-float">
+                                <div class="std-inside-photo-card">
+                                    <img src="images/SDN04466.jpg" alt="Ảnh cưới Nguyễn Thị Phương Trang & Hồ Văn Lập" class="std-inside-wedding-img">
+                                </div>
+                            </div>
+                        </div>
+                        <span class="std-inside-flower-anchor" aria-hidden="true">
+                            <span class="std-inside-flower-float">
+                                <img src="images/minimalism_pink_flower_wm.webp" alt="" class="std-inside-flower-img">
+                            </span>
+                        </span>
+                        <img src="images/minimalism_pink_envelope_cover.webp" alt="" aria-hidden="true" class="std-inside-env-cover">
+                    </div>
+
+                    <!-- Tên cô dâu & chú rể (Lễ Vu Quy: nữ trước, nam sau) -->
+                    <div class="std-inside-names">
+                        <span class="std-inside-name">Phương Trang</span>
+                        <span class="std-inside-amp">&amp;</span>
+                        <span class="std-inside-name">Văn Lập</span>
+                    </div>
+
+                    <!-- Ngày cưới nổi bật -->
+                    <div class="std-inside-date-banner">
+                        <span class="std-inside-date-highlight">20 • 12 • 2026</span>
+                    </div>
+
+                    <!-- Khung góc trang trí 4 góc tinh tế -->
+                    <div class="hero-corner corner-tl"></div>
+                    <div class="hero-corner corner-tr"></div>
+                    <div class="hero-corner corner-bl"></div>
+                    <div class="hero-corner corner-br"></div>
+                </div>
+
+                <!-- Cánh thiệp bên trái (Left Flap với vân nổi hoàng gia 3D) -->
+                <div class="envelope-flap flap-left">
+                    <div class="flap-bevel-shine"></div>
+                </div>
+
+                <!-- Cánh thiệp bên phải (Right Flap với vân nổi hoàng gia 3D) -->
+                <div class="envelope-flap flap-right">
+                    <div class="flap-bevel-shine"></div>
+                </div>
+
+                <!-- DÂY RUY BĂNG CỘT NGANG THIỆP (THÁO RA CÙNG NƠ KHI BẤM MỞ) -->
+                <div class="horizontal-ribbon-band" id="ribbon-band">
+                    <img src="images/horizontal_ribbon_band_pink.png?v=2" alt="Dây ruy băng hồng cột ngang" class="ribbon-band-img">
+                </div>
+
+                <!-- CHIẾC NƠ LỤA SATIN CỘT CẢ THIỆP LẠI (BẤM VÀO THÁO NƠ MỞ THIỆP 3D) -->
+                <div class="satin-bow-wrapper" id="open-btn" title="Chạm để tháo nơ mở thiệp">
+                    <img src="images/royal_tied_bow_pink.png?v=2" alt="Nơ lụa satin hồng cột thiệp" class="satin-bow-img" id="satin-bow-img">
+                </div>
+
+            </div>
+
+            <!-- Thông tin bên ngoài bên dưới thiệp: Phương Trang & Văn Lập, Nhà Gái, Nhà Trai -->
+            <div class="envelope-bottom-section">
+                <div class="bottom-action-text">CHẠM ĐỂ MỞ THIỆP</div>
+                <div class="outer-couple-names">Phương Trang & Văn Lập</div>
+                <div class="outer-wedding-dates">
+                    <span class="outer-date-item">Nhà Gái • 20.12.2026</span>
+                    <span class="outer-date-sep">|</span>
+                    <span class="outer-date-item">Nhà Trai • 24.11.2026</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ==================== NỘI DUNG THIỆP CHÍNH BÊN TRONG (THEO MẪU MINIMALISM ĐỎ ĐẬM) ==================== -->
+    <main id="main-content">
+        <div class="wedding-inside-wrapper">
+            
+            <!-- MỤC 1: SAVE THE DATE - CHÍNH XÁC 100% THEO MẪU MINIMALISM TÍM (SONGHY.ONLINE) -->
+            <section class="hero-couple-section save-the-date-header" id="save-the-date-section">
+                <!-- Khung Save The Date chuẩn tỉ lệ minimalism hồng -->
+                <div class="std-hero-stage">
+                    <!-- 1. Cành hoa hồng mờ phía sau góc trên -->
+                    <img src="images/minimalism_pink_flower_right.webp" alt="" aria-hidden="true" class="std-bg-floral-wm">
+                    <!-- 2. Biệt thự châu Âu phác họa ánh hồng mờ phía sau tên cô dâu chú rể -->
+                    <img src="images/minimalism_pink_villa.webp" alt="" aria-hidden="true" class="std-bg-villa-sketch">
+
+                    <!-- Dòng chữ tiêu đề: SAVE THE DATE (lệch phải 36%, chuẩn mẫu) -->
+                    <p class="std-title-lead">SAVE THE DATE</p>
+
+                    <!-- KHỐI PHONG BÌ HỒNG CÙNG ẢNH CƯỚI NGHIÊNG TRÁI -12.31° & HOA HỒNG PHẤN GÓC PHẢI & DẤU SÁP TRÁI TIM -->
+                    <div class="std-envelope-wrapper hero-photo-card">
+                        <div class="std-envelope-box">
+                            <!-- Mặt sau của phong bì hồng (đang mở) -->
+                            <img src="images/minimalism_pink_envelope_bg.webp" alt="" aria-hidden="true" class="std-envelope-bg">
+
+                            <!-- Tấm ảnh cưới nghiêng trái -12.31 độ chui ra từ phong bì -->
+                            <div class="std-photo-container">
+                                <div class="std-photo-float">
+                                    <div class="std-photo-card">
+                                        <img src="images/SDN04466.jpg" alt="Ảnh cưới Nguyễn Thị Phương Trang & Hồ Văn Lập" class="std-wedding-img">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Cụm hoa hồng phấn ló ra từ góc phải miệng phong bì -->
+                            <span class="std-flower-anchor" aria-hidden="true">
+                                <span class="std-flower-anim">
+                                    <img src="images/minimalism_pink_flower_wm.webp" alt="" class="std-flower-img">
+                                </span>
+                            </span>
+
+                            <!-- Mặt trước phong bì hồng cùng con dấu sáp vàng trái tim -->
+                            <img src="images/minimalism_pink_envelope_cover.webp" alt="" aria-hidden="true" class="std-envelope-cover">
+                        </div>
+                    </div>
+
+                    <!-- TÊN CÔ DÂU & CHÚ RỂ MÀU HỒNG IN HOA (LỄ VU QUY: NỮ TRƯỚC, NAM SAU) -->
+                    <div class="std-names-container">
+                        <p class="std-name-item std-name-groom">Phương Trang</p>
+                        <span class="std-ampersand-bg" aria-hidden="true">&amp;</span>
+                        <p class="std-name-item std-name-bride">Văn Lập</p>
+                    </div>
+
+                    <!-- 3. Cụm hoa hồng phấn góc trên bên trái -->
+                    <span aria-hidden="true" class="std-bg-flower-tl-wrap">
+                        <img src="images/minimalism_pink_flower_tl.webp" alt="" class="std-bg-flower-tl">
+                    </span>
+                    <!-- 4. Nhành hoa hồng phấn vươn vào từ cạnh phải -->
+                    <span aria-hidden="true" class="std-bg-flower-right-wrap">
+                        <img src="images/minimalism_pink_flower_right.webp" alt="" class="std-bg-flower-right">
+                    </span>
+                </div>
+
+                <!-- Khung Ngày Cưới Nổi Bật -->
+                <div class="hero-date-banner">
+                    <div class="banner-heart-glow">♥</div>
+                    <span class="h-date-highlight">20 • 12 • 2026</span>
+                    <span class="h-date-text">CHỦ NHẬT, NGÀY 20 THÁNG 12 NĂM 2026</span>
+                    <span class="h-lunar-text">(Tức Ngày 12 Tháng 11 Năm Bính Ngọ)</span>
+                </div>
+
+                <!-- ĐỒNG HỒ ĐẾM NGƯỢC 4 KHỐI HOÀNG GIA CHUYÊN NGHIỆP -->
+                <div class="hero-countdown-strip" id="countdown">
+                    <div class="h-count-unit">
+                        <div class="h-unit-box">
+                            <span class="h-num" id="days">00</span>
+                        </div>
+                        <span class="h-lbl">NGÀY</span>
+                    </div>
+                    <div class="h-count-sep">:</div>
+                    <div class="h-count-unit">
+                        <div class="h-unit-box">
+                            <span class="h-num" id="hours">00</span>
+                        </div>
+                        <span class="h-lbl">GIỜ</span>
+                    </div>
+                    <div class="h-count-sep">:</div>
+                    <div class="h-count-unit">
+                        <div class="h-unit-box">
+                            <span class="h-num" id="minutes">00</span>
+                        </div>
+                        <span class="h-lbl">PHÚT</span>
+                    </div>
+                    <div class="h-count-sep">:</div>
+                    <div class="h-count-unit unit-seconds">
+                        <div class="h-unit-box box-seconds">
+                            <span class="h-num" id="seconds">00</span>
+                        </div>
+                        <span class="h-lbl">GIÂY</span>
+                    </div>
+                </div>
+
+                <div class="scroll-down-hint">
+                    <span>KÉO XUỐNG ĐỂ XEM CHI TIẾT LỄ CƯỚI</span>
+                    <div class="scroll-arrow-anim">↓</div>
+                </div>
+            </section>
+
+            <!-- MỤC 2: THÔNG TIN LỄ CƯỚI (TONE HỒNG MINIMALISM) -->
+            <section class="ceremony-burgundy-card minimalism-card" id="ceremony-card">
+                <!-- CỤM HOA HỒNG PHẤN BÊN HÔNG PHẢI CARD -->
+                <img src="images/minimalism_pink_card_flower_right.webp" alt="Nhành hoa hồng trang trí" class="card-floral-branch branch-right" loading="lazy">
+
+                    <!-- Dải sáng pha lê quét 3D khi lướt tới -->
+                    <div class="frame-glass-shine"></div>
+
+                <div class="card-inner-content min-card-content">
+                    <!-- 1. Tiêu đề mục -->
+                    <div class="min-card-head scroll-text-item" data-step="1">
+                        <h2 class="min-card-title">THÔNG TIN LỄ CƯỚI</h2>
+                    </div>
+
+                    <!-- 2. Thông tin gia đình hai bên (Lễ Vu Quy: Nhà gái bên trái, Nhà trai bên phải) -->
+                    <div class="min-parents-wrap" data-step="2">
+                        <div class="min-parent-col parent-col-left scroll-slide-left">
+                            <span class="p-family-type">Nhà gái</span>
+                            <span class="p-parent-title">Bà</span>
+                            <h4 class="p-parent-name">NGUYỄN THỊ KIM HUỆ</h4>
+                            <p class="p-parent-city">xã Hiệp Phước, TP. HCM</p>
+                        </div>
+                        <div class="min-parents-divider scroll-divider-fade" aria-hidden="true"></div>
+                        <div class="min-parent-col parent-col-right scroll-slide-right">
+                            <span class="p-family-type">Nhà trai</span>
+                            <span class="p-parent-title">Bà</span>
+                            <h4 class="p-parent-name">BÙI THỊ THU KIỀU</h4>
+                            <p class="p-parent-city">xã Mỏ Cày, tỉnh Quảng Ngãi</p>
+                        </div>
+                    </div>
+
+                    <!-- 3. Lời báo tin -->
+                    <div class="min-announcement scroll-text-item" data-step="3">
+                        <p class="min-ann-title">TRÂN TRỌNG BÁO TIN</p>
+                        <p class="min-ann-sub">LỄ VU QUY CỦA CON CHÚNG TÔI</p>
+                    </div>
+
+                    <!-- 4. Tên cô dâu & chức danh (Lễ Vu Quy: nữ trước) -->
+                    <div class="min-person-block scroll-couple-appear" data-step="4">
+                        <h3 class="min-couple-name bride-name">Nguyễn Thị Phương Trang</h3>
+                        <p class="min-role-tag">TRƯỞNG NỮ</p>
+                    </div>
+
+                    <!-- 5. Ký tự kết nối & -->
+                    <div class="min-ampersand-wrap scroll-couple-appear" data-step="5">
+                        <span class="min-ampersand">&</span>
+                    </div>
+
+                    <!-- 6. Tên chú rể & chức danh -->
+                    <div class="min-person-block scroll-couple-appear" data-step="6">
+                        <h3 class="min-couple-name groom-name">Hồ Văn Lập</h3>
+                        <p class="min-role-tag">TRƯỞNG NAM</p>
+                    </div>
+
+                    <!-- 7. Địa điểm và thời gian cử hành hôn lễ -->
+                    <div class="min-ceremony-footer scroll-text-item" data-step="7">
+                        <p class="min-venue-lead">LỄ VU QUY ĐƯỢC CỬ HÀNH TẠI</p>
+                        <h4 class="min-venue-name">TƯ GIA</h4>
+                        <div class="min-time-schedule">
+                            <span class="min-time-val">VÀO LÚC 09:00</span>
+                            <span class="min-weekday-val">CHỦ NHẬT</span>
+                        </div>
+                        <div class="min-date-num">20.12.2026</div>
+                        <p class="min-lunar-line">(TỨC NGÀY 12 THÁNG 11 NĂM BÍNH NGỌ)</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MỤC 3: ALBUM ẢNH CƯỚI 3D COVER FLOW CAROUSEL (CHUẨN SWIPER 3D) -->
+            <section class="pro-album-section" id="album-section">
+                <!-- Hoa hồng watermark chìm phía sau Album -->
+                <img src="images/minimalism_pink_flower_wm.webp" alt="" aria-hidden="true" class="section-bg-floral-wm" loading="lazy">
+                <!-- Tiêu đề duy nhất: ALBUM ẢNH -->
+                <div class="album-section-header">
+                    <h2 class="album-heading-title">ALBUM ẢNH</h2>
+                </div>
+
+                <!-- 3D Cover Flow Carousel Container (CHUẨN XÁC 100% THEO CHUNGDOI.COM) -->
+                <div class="wedding-album-container" id="album-carousel-box">
+                    <div class="album-3d-stage" id="album-3d-stage">
+                        <!-- Nút bấm điều hướng mũi tên tròn tối màu (CHUẨN SCREENSHOT CHUNGDOI) -->
+                        <button class="cf-arrow cf-prev" id="prev-slide" aria-label="Ảnh trước">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                        </button>
+                        <button class="cf-arrow cf-next" id="next-slide" aria-label="Ảnh tiếp theo">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </button>
+
+                        <div class="album-3d-track" id="album-3d-track">
+                            <div class="album-3d-slide" data-image-index="0">
+                                <img src="images/SDN00.jpg" alt="Ảnh cưới Phương Trang & Văn Lập" loading="lazy">
+                            </div>
+                            <div class="album-3d-slide" data-image-index="1">
+                                <img src="images/SDN04825.jpg" alt="Ảnh cưới Phương Trang & Văn Lập" loading="lazy">
+                            </div>
+                            <div class="album-3d-slide" data-image-index="2">
+                                <img src="images/SDN04075.jpg" alt="Ảnh cưới Phương Trang & Văn Lập" loading="lazy">
+                            </div>
+                            <div class="album-3d-slide" data-image-index="3">
+                                <img src="images/SDN04696.jpg" alt="Ảnh cưới Phương Trang & Văn Lập" loading="lazy">
+                            </div>
+                            <div class="album-3d-slide" data-image-index="4">
+                                <img src="images/SDN02.jpg" alt="Ảnh cưới Phương Trang & Văn Lập" loading="lazy">
+                            </div>
+                            <div class="album-3d-slide" data-image-index="5">
+                                <img src="images/SDN04982.jpg" alt="Ảnh cưới Phương Trang & Văn Lập" loading="lazy">
+                            </div>
+                            <div class="album-3d-slide" data-image-index="6">
+                                <img src="images/SDN05001.jpg" alt="Ảnh cưới Phương Trang & Văn Lập" loading="lazy">
+                            </div>
+                            <div class="album-3d-slide" data-image-index="7">
+                                <img src="images/SDN04682.jpg" alt="Ảnh cưới Phương Trang & Văn Lập" loading="lazy">
+                            </div>
+                            <div class="album-3d-slide" data-image-index="8">
+                                <img src="images/SDN04466.jpg" alt="Ảnh cưới Phương Trang & Văn Lập" loading="lazy">
+                            </div>
+                            <div class="album-3d-slide" data-image-index="9">
+                                <img src="images/SDN04751.jpg" alt="Ảnh cưới Phương Trang & Văn Lập" loading="lazy">
+                            </div>
+                            <div class="album-3d-slide" data-image-index="10">
+                                <img src="images/SDN05020.jpg" alt="Ảnh cưới Phương Trang & Văn Lập" loading="lazy">
+                            </div>
+                            <div class="album-3d-slide" data-image-index="11">
+                                <img src="images/SDN04009.jpg" alt="Ảnh cưới Phương Trang & Văn Lập" loading="lazy">
+                            </div>
+                            <div class="album-3d-slide" data-image-index="12">
+                                <img src="images/SDN04884.jpg" alt="Ảnh cưới Phương Trang & Văn Lập" loading="lazy">
+                            </div>
+                            <div class="album-3d-slide" data-image-index="13">
+                                <img src="images/SDN04810.jpg" alt="Ảnh cưới Phương Trang & Văn Lập" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dải chấm đỏ & thanh pill phân trang màu đỏ theo theme thiệp cưới -->
+                    <div class="album-dots-pagination" id="album-dots-pagination"></div>
+                </div>
+            </section>
+
+            <!-- MỤC 4: THIỆP MỜI TIỆC CƯỚI (TONE HỒNG MINIMALISM) -->
+            <section class="reception-burgundy-card minimalism-card" id="reception-card">
+                <img src="images/minimalism_pink_flower_wm.webp" alt="Nhành hoa hồng trang trí" class="card-floral-branch branch-left" loading="lazy">
+
+                    <!-- Dải sáng pha lê quét 3D khi lướt tới -->
+                    <div class="frame-glass-shine"></div>
+
+                <div class="card-inner-content min-card-content">
+                    <!-- 1. Tiêu đề THÔNG TIN TIỆC CƯỚI -->
+                    <div class="min-card-head reception-scroll-item" data-step="1">
+                        <h2 class="min-card-title">THÔNG TIN TIỆC CƯỚI</h2>
+                    </div>
+
+                    <!-- 2. Phần khách mời TRÂN TRỌNG KÍNH MỜI -->
+                    <div class="min-guest-box reception-scroll-item" data-step="2">
+                        <span class="min-guest-lead">TRÂN TRỌNG KÍNH MỜI</span>
+                        <h2 class="reception-guest-title" id="reception-guest-name">Quý Khách</h2>
+                        <span class="min-guest-tail" id="reception-guest-tail">TỚI THAM DỰ TIỆC CƯỚI</span>
+                    </div>
+
+                    <!-- 3. TIỆC CƯỚI SẼ DIỄN RA VÀO LÚC: -->
+                    <p class="min-reception-sub reception-scroll-item" data-step="3">TIỆC CƯỚI SẼ DIỄN RA VÀO LÚC:</p>
+
+                    <!-- 4. Giờ & Thứ (11:00    CHỦ NHẬT) -->
+                    <div class="min-time-header-row reception-scroll-item" data-step="4">
+                        <span class="min-time-val">11:00</span>
+                        <span class="min-weekday-val">CHỦ NHẬT</span>
+                    </div>
+
+                    <!-- 5. Ngày to 20 | THÁNG 12 / 2026 -->
+                    <div class="min-big-date-row reception-scroll-item" data-step="5">
+                        <span class="min-big-day">20</span>
+                        <div class="min-big-month-col">
+                            <span class="m-title">THÁNG 12</span>
+                            <span class="y-title">2026</span>
+                        </div>
+                    </div>
+
+                    <!-- 6. Âm lịch -->
+                    <p class="min-lunar-line reception-scroll-item" data-step="6">(TỨC NGÀY 12 THÁNG 11 NĂM BÍNH NGỌ)</p>
+
+                    <!-- 7. Timeline duo: ĐÓN KHÁCH 11:00 | KHAI TIỆC 11:30 -->
+                    <!-- <div class="min-timeline-row reception-scroll-item" data-step="7">
+                        <div class="t-col">
+                            <span class="t-label">ĐÓN KHÁCH</span>
+                            <strong class="t-val">11:00</strong>
+                        </div>
+                        <div class="t-col">
+                            <span class="t-label">KHAI TIỆC</span>
+                            <strong class="t-val">11:30</strong>
+                        </div>
+                    </div> -->
+
+                    <!-- 8. LỊCH THÁNG 12/2026 VỚI TRÁI TIM HỒNG ĐÁNH DẤU NGÀY 20 -->
+                    <div class="min-calendar-card reception-scroll-item" data-step="8">
+                        <div class="cal-title">Tháng 12 / 2026</div>
+                        
+                        <div class="cal-grid">
+                            <span class="cal-h">T2</span>
+                            <span class="cal-h">T3</span>
+                            <span class="cal-h">T4</span>
+                            <span class="cal-h">T5</span>
+                            <span class="cal-h">T6</span>
+                            <span class="cal-h">T7</span>
+                            <span class="cal-h">CN</span>
+
+                            <!-- Hàng 1 -->
+                            <span class="cal-d empty"></span>
+                            <span class="cal-d">1</span>
+                            <span class="cal-d">2</span>
+                            <span class="cal-d">3</span>
+                            <span class="cal-d">4</span>
+                            <span class="cal-d">5</span>
+                            <span class="cal-d">6</span>
+
+                            <!-- Hàng 2 -->
+                            <span class="cal-d">7</span>
+                            <span class="cal-d">8</span>
+                            <span class="cal-d">9</span>
+                            <span class="cal-d">10</span>
+                            <span class="cal-d">11</span>
+                            <span class="cal-d">12</span>
+                            <span class="cal-d">13</span>
+
+                            <!-- Hàng 3: Ngày 20 (Chủ Nhật) đánh dấu bằng trái tim hồng -->
+                            <span class="cal-d">14</span>
+                            <span class="cal-d">15</span>
+                            <span class="cal-d">16</span>
+                            <span class="cal-d">17</span>
+                            <span class="cal-d">18</span>
+                            <span class="cal-d">19</span>
+                            <span class="cal-d wedding-heart-day" title="Ngày cưới Nguyễn Thị Phương Trang & Hồ Văn Lập">
+                                <span class="heart-pulse-halo" aria-hidden="true"></span>
+                                <span class="heart-shape">♥</span>
+                                <span class="heart-text">20</span>
+                            </span>
+
+                            <!-- Hàng 4 -->
+                            <span class="cal-d">21</span>
+                            <span class="cal-d">22</span>
+                            <span class="cal-d">23</span>
+                            <span class="cal-d">24</span>
+                            <span class="cal-d">25</span>
+                            <span class="cal-d">26</span>
+                            <span class="cal-d">27</span>
+
+                            <!-- Hàng 5 -->
+                            <span class="cal-d">28</span>
+                            <span class="cal-d">29</span>
+                            <span class="cal-d">30</span>
+                            <span class="cal-d">31</span>
+                            <span class="cal-d empty"></span>
+                            <span class="cal-d empty"></span>
+                            <span class="cal-d empty"></span>
+                        </div>
+                    </div>
+
+                    <!-- 9. CÁC NÚT TƯƠNG TÁC -->
+                    <div class="min-reception-actions reception-scroll-item" data-step="9">
+                        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=L%E1%BB%85+Vu+Quy+Ph%C6%B0%C6%A1ng+Trang+%26+V%C4%83n+L%E1%BA%ADp&dates=20261220T040000Z/20261220T073000Z&details=L%E1%BB%85+Vu+Quy+Nguy%E1%BB%85n+Th%E1%BB%8B+Ph%C6%B0%C6%A1ng+Trang+%26+H%E1%BB%93+V%C4%83n+L%E1%BA%ADp&location=C%C3%A0+Ph%C3%AA+139%2C+H%E1%BA%BBm+512+Nguy%E1%BB%85n+V%C4%83n+T%E1%BA%A1o%2C+x%C3%A3+Hi%E1%BB%87p+Ph%C6%B0%E1%BB%9Bc%2C+TP.+HCM&ctz=Asia/Ho_Chi_Minh" target="_blank" rel="noopener" class="min-btn-cal-link">
+                            Thêm vào lịch
+                        </a>
+                        <a href="https://maps.app.goo.gl/qK3UGjVXWRcyF6Rd7" target="_blank" rel="noopener" class="min-btn-pill-primary" id="btn-google-maps" title="Chạm để xem chỉ đường Google Maps">
+                            <span class="maps-btn-icon">📍</span>
+                            <span>CHỈ ĐƯỜNG GOOGLE MAPS</span>
+                        </a>
+                        <div class="min-venue-note">
+                            📍 Cà Phê 139: Hẻm 512 Nguyễn Văn Tạo, xã Hiệp Phước, TP. HCM
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MỤC 5: XÁC NHẬN THAM GIA (RSVP) -->
+            <section class="rsvp-section" id="rsvp-section">
+                <div class="rsvp-card">
+                    <!-- Viền hoa văn góc sang trọng -->
+                    <div class="rsvp-corner top-left"></div>
+                    <div class="rsvp-corner top-right"></div>
+                    <div class="rsvp-corner bottom-left"></div>
+                    <div class="rsvp-corner bottom-right"></div>
+
+                    <!-- Huy hiệu biểu tượng trang trọng -->
+                    <div class="rsvp-crest-wrap">
+                        <span class="rsvp-crest-icon">❦</span>
+                    </div>
+
+                    <h2 class="rsvp-title-text">XÁC NHẬN THAM GIA</h2>
+
+                    <div class="rsvp-divider">
+                        <span class="rsvp-div-line"></span>
+                        <span class="rsvp-div-gem">✦</span>
+                        <span class="rsvp-div-line"></span>
+                    </div>
+
+                    <div class="rsvp-greeting-line" id="rsvp-greeting-line">
+                        Kính gửi: <span class="rsvp-guest-highlight" id="rsvp-guest-name">Quý khách</span>
+                    </div>
+
+                    <p class="rsvp-description-text" id="rsvp-description-text">
+                        Vui lòng xác nhận tham dự để <span id="rsvp-desc-couple">chúng tôi</span> chuẩn bị lễ cưới được thuận lợi và trọn vẹn nhất.
+                    </p>
+
+                    <!-- Nút bấm xác nhận tham gia -->
+                    <div class="rsvp-action-wrap">
+                        <button class="rsvp-confirm-btn" id="rsvp-confirm-btn" type="button" aria-label="Xác nhận tham gia">
+                            <span class="rsvp-btn-glow"></span>
+                            <span class="rsvp-btn-content">
+                                <span class="rsvp-btn-icon" id="rsvp-btn-icon">
+                                     <svg viewBox="0 0 24 24" class="rsvp-ring-icon" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="9" cy="12" r="5" stroke="#FFFFFF" stroke-width="2"/>
+                                        <circle cx="15" cy="12" r="5" stroke="#F8DDE6" stroke-width="2"/>
+                                    </svg>
+                                </span>
+                                <span class="rsvp-btn-text" id="rsvp-btn-text">XÁC NHẬN THAM GIA</span>
+                            </span>
+                        </button>
+                    </div>
+
+                    <!-- Trạng thái xác nhận thành công trên thẻ -->
+                    <div class="rsvp-success-banner" id="rsvp-success-banner" style="display: none;">
+                        <div class="rsvp-success-inner">
+                            <span class="rsvp-success-check">✓</span>
+                            <span class="rsvp-success-msg"><span id="rsvp-banner-guest">Quý khách</span> đã xác nhận tham dự thành công! <span id="rsvp-banner-couple">Chúng tôi</span> rất hân hạnh được đón tiếp <span id="rsvp-banner-you">quý khách</span>.</span>
+                        </div>
+                    </div>
+
+                    <p class="rsvp-presence-text">Sự hiện diện của <span class="rsvp-presence-guest" id="rsvp-presence-guest">Quý khách</span> là niềm vinh hạnh to lớn <span id="rsvp-presence-us">của chúng tôi</span>!</p>
+                </div>
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="wedding-footer">
+                <img src="images/minimalism_pink_villa.webp" alt="" aria-hidden="true" class="footer-bg-villa" loading="lazy">
+                <div class="footer-crest">❦</div>
+                <h3 class="footer-thank-text" id="footer-thank-text">RẤT HÂN HẠNH ĐƯỢC ĐÓN TIẾP <span id="footer-guest-name">QUÝ KHÁCH</span>!</h3>
+                <p class="footer-names">
+                    <span class="footer-groom">Nguyễn Thị Phương Trang</span>
+                    <span class="footer-amp">&amp;</span>
+                    <span class="footer-bride">Hồ Văn Lập</span>
+                </p>
+                <p class="footer-date">20 • 12 • 2026</p>
+                
+                <button class="reopen-card-btn" id="reopen-card-btn">
+                    <span>↺</span> XEM LẠI MÀN MỞ THIỆP
+                </button>
+            </footer>
+
+            <!-- Cụm hoa hồng phấn chân trang -->
+            <img src="images/minimalism_pink_flower_footer.webp" alt="" aria-hidden="true" class="sheet-bg-footer-floral" loading="lazy">
+
+        </div>
+    </main>
+
+    <!-- MODAL XÁC NHẬN THAM DỰ (CONFIRM TRƯỚC KHI GỬI) -->
+    <div id="rsvp-confirm-modal" class="rsvp-modal" role="dialog" aria-modal="true" aria-labelledby="rsvp-confirm-title">
+        <div class="rsvp-modal-backdrop" id="close-rsvp-confirm-backdrop"></div>
+        <div class="rsvp-modal-dialog">
+            <button class="rsvp-modal-close" id="close-rsvp-confirm-btn" aria-label="Đóng">&times;</button>
+            
+            <div class="rsvp-modal-body">
+                <div class="rsvp-modal-icon-wrap">
+                    <div class="rsvp-modal-ring rsvp-confirm-ring">
+                        <svg viewBox="0 0 24 24" class="rsvp-modal-question-svg" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <circle cx="12" cy="12" r="9.5" stroke="#F8DDE6" stroke-width="1.8"/>
+                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" stroke="#FFFFFF" stroke-linecap="round"/>
+                            <circle cx="12" cy="17" r="0.75" fill="#FFFFFF" stroke="#FFFFFF"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <h3 class="rsvp-modal-title" id="rsvp-confirm-title">XÁC NHẬN THAM DỰ</h3>
+                <div class="rsvp-modal-decor">✦ ❦ ✦</div>
+
+                <p class="rsvp-modal-p">
+                    Kính gửi <strong id="rsvp-confirm-guest-name">Quý khách</strong>,<br>
+                    <span id="rsvp-confirm-question-guest">Quý khách</span> có chắc chắn muốn gửi xác nhận tham dự tiệc cưới <span id="rsvp-confirm-of-couple">của chúng tôi</span> (<strong>Phương Trang &amp; Văn Lập</strong>)?
+                </p>
+
+                <p class="rsvp-modal-sub">
+                    Sự hiện diện của <span id="rsvp-confirm-sub-guest">quý khách</span> là niềm hạnh phúc lớn nhất <span id="rsvp-confirm-sub-couple">của chúng tôi</span> vào ngày <strong>20 • 12 • 2026</strong>.
+                </p>
+
+                <div class="rsvp-confirm-actions">
+                    <button class="rsvp-modal-cancel-btn" id="cancel-rsvp-confirm-btn" type="button">ĐỂ SAU</button>
+                    <button class="rsvp-modal-agree-btn" id="agree-rsvp-confirm-btn" type="button">XÁC NHẬN</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL THÔNG BÁO XÁC NHẬN THAM GIA THÀNH CÔNG -->
+    <div id="rsvp-modal" class="rsvp-modal" role="dialog" aria-modal="true" aria-labelledby="rsvp-modal-title">
+        <div class="rsvp-modal-backdrop" id="close-rsvp-backdrop"></div>
+        <div class="rsvp-modal-dialog">
+            <button class="rsvp-modal-close" id="close-rsvp-btn" aria-label="Đóng">&times;</button>
+            
+            <div class="rsvp-modal-body">
+                <div class="rsvp-modal-icon-wrap">
+                    <div class="rsvp-modal-ring">
+                        <svg viewBox="0 0 24 24" class="rsvp-modal-check-svg" fill="none" stroke="currentColor" stroke-width="3">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+                </div>
+
+                <h3 class="rsvp-modal-title" id="rsvp-modal-title">XÁC NHẬN THÀNH CÔNG!</h3>
+                <div class="rsvp-modal-decor">✦ ❦ ✦</div>
+
+                <p class="rsvp-modal-p">
+                    Trân trọng cảm ơn <strong id="rsvp-modal-guest-name">Quý khách</strong> đã gửi xác nhận tham dự tiệc cưới <span id="rsvp-modal-of-couple">của chúng tôi</span> (<strong>Phương Trang &amp; Văn Lập</strong>)!
+                </p>
+
+                <p class="rsvp-modal-sub">
+                    <span id="rsvp-modal-couple-cap">Chúng tôi</span> đã ghi nhận thông tin và rất mong chờ được cùng <span id="rsvp-modal-sub-guest">quý khách</span> sẻ chia khoảnh khắc ngọt ngào vào ngày <strong>20 • 12 • 2026</strong>.
+                </p>
+
+                <button class="rsvp-modal-done-btn" id="done-rsvp-btn">TUYỆT VỜI</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX MODAL PHÓNG TO ẢNH -->
+    <div id="lightbox-modal" class="lightbox-modal">
+        <button class="lightbox-close" id="close-lightbox">&times;</button>
+        <button class="lightbox-arrow l-prev" id="l-prev">&lsaquo;</button>
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="Ảnh cưới phóng to">
+        </div>
+        <button class="lightbox-arrow l-next" id="l-next">&rsaquo;</button>
+    </div>
+
+    <!-- Swiper 3D Bundle JS -->
+    <script src="libs/swiper-bundle.min.js"></script>
+    <script src="script.js?v=20261208_04"></script>
+</body>
+</html>
