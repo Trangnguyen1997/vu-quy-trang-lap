@@ -288,9 +288,10 @@ module.exports = async (req, res) => {
       `;
 
       const providerErrors = [];
+      const defaultWeb3Key = '71d5f305-f3a5-499d-a5e5-cc68176e5e75';
       const configured = {
         gmail: Boolean(process.env.GMAIL_APP_PASSWORD),
-        web3forms: Boolean(process.env.WEB3FORMS_ACCESS_KEY || process.env.WEB3FORMS_ACCESS_KEY_2),
+        web3forms: Boolean(process.env.WEB3FORMS_ACCESS_KEY || defaultWeb3Key || process.env.WEB3FORMS_ACCESS_KEY_2),
         resend: Boolean(process.env.RESEND_API_KEY)
       };
 
@@ -313,8 +314,8 @@ module.exports = async (req, res) => {
         }
       }
 
-      // 2. Nếu có cấu hình WEB3FORMS_ACCESS_KEY trên Vercel, gửi qua Web3Forms (miễn phí, ổn định cao)
-      const web3Keys = [process.env.WEB3FORMS_ACCESS_KEY, process.env.WEB3FORMS_ACCESS_KEY_2].filter(Boolean);
+      // 2. Gửi qua Web3Forms (miễn phí, ổn định cao)
+      const web3Keys = [process.env.WEB3FORMS_ACCESS_KEY || defaultWeb3Key, process.env.WEB3FORMS_ACCESS_KEY_2].filter(Boolean);
       if (web3Keys.length > 0) {
         const w3Results = [];
         for (const key of web3Keys) {
@@ -723,6 +724,31 @@ module.exports = async (req, res) => {
 
     // 3. Nhóm Em
     if (/^(em|bé|be)\b/i.test(rawLower) || /^(em|bé|be)\b/i.test(nonAccent)) {
+      return {
+        guestTitle: name,
+        guestPronoun: 'em',
+        guestPronounCap: 'Em',
+        couple: 'anh chị',
+        coupleCap: 'Anh chị',
+        ofCouple: 'của anh chị'
+      };
+    }
+    // Case bổ sung: trong tên có chứa Em/em hoặc Bé/bé cùng vợ chồng/2 em
+    if (
+      /(^|[\s,._\-/+])(vợ chồng|vo chong|vc|hai|2)($|[\s,._\-/+])/i.test(rawLower) &&
+      /(^|[\s,._\-/+])(em|bé|be)($|[\s,._\-/+])/i.test(rawLower)
+    ) {
+      return {
+        guestTitle: name,
+        guestPronoun: 'hai em',
+        guestPronounCap: 'Hai em',
+        couple: 'anh chị',
+        coupleCap: 'Anh chị',
+        ofCouple: 'của anh chị'
+      };
+    }
+    // Case bổ sung: trong tên có chứa từ Em, em hoặc Bé, bé (ở bất kỳ vị trí nào)
+    if (/(^|[\s,._\-/+])(em|bé|be)($|[\s,._\-/+])/i.test(rawLower)) {
       return {
         guestTitle: name,
         guestPronoun: 'em',

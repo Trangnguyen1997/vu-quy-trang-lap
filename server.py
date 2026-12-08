@@ -126,6 +126,12 @@ class SPAServer(http.server.SimpleHTTPRequestHandler):
             # 3. Em
             if re.search(r'^(em|bé|be)\b', raw_lower) or re.search(r'^(em|bé|be)\b', non_accent):
                 return {"guest_title": name, "guest_pronoun": "em", "guest_pronoun_cap": "Em", "couple": "anh chị", "couple_cap": "Anh chị", "of_couple": "của anh chị"}
+            # Case bổ sung: trong tên có chứa Em/em hoặc Bé/bé cùng vợ chồng/2 em
+            if re.search(r'(^|[\s,._\-/+])(vợ chồng|vo chong|vc|hai|2)($|[\s,._\-/+])', raw_lower) and re.search(r'(^|[\s,._\-/+])(em|bé|be)($|[\s,._\-/+])', raw_lower):
+                return {"guest_title": name, "guest_pronoun": "hai em", "guest_pronoun_cap": "Hai em", "couple": "anh chị", "couple_cap": "Anh chị", "of_couple": "của anh chị"}
+            # Case bổ sung: trong tên có chứa từ Em, em hoặc Bé, bé (ở bất kỳ vị trí nào)
+            if re.search(r'(^|[\s,._\-/+])(em|bé|be)($|[\s,._\-/+])', raw_lower):
+                return {"guest_title": name, "guest_pronoun": "em", "guest_pronoun_cap": "Em", "couple": "anh chị", "couple_cap": "Anh chị", "of_couple": "của anh chị"}
 
             # 4. Bạn bè / Vợ chồng
             if re.search(r'^(vợ chồng|vo chong|vc)\b', raw_lower) or re.search(r'^(vợ chồng|vo chong|vc)\b', non_accent) or re.search(r'\b(vợ chồng|vo chong|vc)\b', raw_lower):

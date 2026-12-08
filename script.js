@@ -252,6 +252,31 @@ document.addEventListener('DOMContentLoaded', () => {
                 ofCouple: 'của anh chị'
             };
         }
+        // Case bổ sung: trong tên có chứa Em/em hoặc Bé/bé cùng vợ chồng/2 em
+        if (
+            /(^|[\s,._\-/+])(vợ chồng|vo chong|vc|hai|2)($|[\s,._\-/+])/i.test(rawLower) &&
+            /(^|[\s,._\-/+])(em|bé|be)($|[\s,._\-/+])/i.test(rawLower)
+        ) {
+            return {
+                guestTitle: name,
+                guestPronoun: 'hai em',
+                guestPronounCap: 'Hai em',
+                couple: 'anh chị',
+                coupleCap: 'Anh chị',
+                ofCouple: 'của anh chị'
+            };
+        }
+        // Case bổ sung: trong tên có chứa từ Em, em hoặc Bé, bé (ở bất kỳ vị trí nào)
+        if (/(^|[\s,._\-/+])(em|bé|be)($|[\s,._\-/+])/i.test(rawLower)) {
+            return {
+                guestTitle: name,
+                guestPronoun: 'em',
+                guestPronounCap: 'Em',
+                couple: 'anh chị',
+                coupleCap: 'Anh chị',
+                ofCouple: 'của anh chị'
+            };
+        }
 
         // 4. Nhóm Bạn Bè / Vợ chồng bạn
         if (
@@ -2035,11 +2060,47 @@ document.addEventListener('DOMContentLoaded', () => {
         return { ok, status: res.status, data };
     }
 
+    const WEB3FORMS_ACCESS_KEY = '71d5f305-f3a5-499d-a5e5-cc68176e5e75';
+
+    async function sendWeb3FormsDirect(formattedName, nowFormatted) {
+        const formData = new FormData();
+        formData.append('access_key', WEB3FORMS_ACCESS_KEY);
+        formData.append('subject', `Xác Nhận Tham Dự Lễ Vu Quy: ${formattedName}`);
+        formData.append('from_name', 'Thiệp Cưới Văn Lập & Phương Trang');
+        formData.append('Khách mời', formattedName);
+        formData.append('Trạng thái', 'Đã bấm XÁC NHẬN THAM GIA');
+        formData.append('Thời gian xác nhận', nowFormatted);
+        formData.append('Link thiệp gửi', window.location.href);
+
+        const res = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: {
+                'Accept': 'application/json'
+            },
+            body: formData
+        });
+        const data = await res.json().catch(() => null);
+        const ok = res.ok && data && data.success === true;
+        return { ok, status: res.status, data };
+    }
+
     async function sendRsvpEmailNotification(guestName) {
         const formattedName = guestName || (document.getElementById('rsvp-guest-name')?.textContent) || 'Khách Quý';
         const nowFormatted = new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
 
-        // 1. Ưu tiên gửi qua API nội bộ /api/rsvp (tránh lỗi CORS/chặn trên trình duyệt Zalo/Messenger/Safari)
+        // 1. Ưu tiên gửi trực tiếp qua Web3Forms (nhanh, ổn định, hỗ trợ tốt từ trình duyệt)
+        try {
+            const w3Result = await sendWeb3FormsDirect(formattedName, nowFormatted);
+            if (w3Result.ok) {
+                console.log('RSVP email notification sent via Web3Forms:', w3Result.data);
+                return true;
+            }
+            console.warn('Web3Forms direct response not successful, falling back to /api/rsvp:', w3Result);
+        } catch (err) {
+            console.warn('Web3Forms direct failed, falling back to /api/rsvp:', err);
+        }
+
+        // 2. Fallback qua API nội bộ /api/rsvp trên Vercel
         if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
             try {
                 const apiRes = await fetch('/api/rsvp', {
@@ -2061,45 +2122,14 @@ document.addEventListener('DOMContentLoaded', () => {
                         console.log('RSVP email notification sent via /api/rsvp:', apiData);
                         return true;
                     }
-                    console.warn('RSVP /api/rsvp did not confirm delivery, falling back to browser FormSubmit:', apiData);
+                    console.warn('RSVP /api/rsvp did not confirm delivery:', apiData);
                 }
             } catch (err) {
-                console.warn('RSVP /api/rsvp unavailable, falling back to browser FormSubmit:', err);
+                console.warn('RSVP /api/rsvp unavailable:', err);
             }
         }
 
-        // 2. Fallback trực tiếp từ trình duyệt tới ShipMyForm (không cần key)
-        const shipRecipients = ['trangnguyen2637@gmail.com', 'lapsport95@gmail.com'];
-        let shipAnyOk = false;
-        for (const toEmail of shipRecipients) {
-            try {
-                const shipRes = await fetch(`https://shipmyform.com/to/${encodeURIComponent(toEmail)}`, {
-                    method: 'POST',
-                    referrerPolicy: 'origin',
-                    keepalive: true,
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        _subject: `Xác Nhận Tham Dự Lễ Vu Quy: ${formattedName}`,
-                        name: formattedName,
-                        status: 'Đã bấm XÁC NHẬN THAM GIA',
-                        time: nowFormatted,
-                        invitation_url: window.location.href
-                    })
-                });
-                if (shipRes.ok) {
-                    shipAnyOk = true;
-                    console.log('RSVP email notification sent via ShipMyForm:', toEmail);
-                }
-            } catch (err) {
-                console.warn('ShipMyForm direct error:', toEmail, err);
-            }
-        }
-        if (shipAnyOk) return true;
-
-        // 3. Fallback cuối cùng tới FormSubmit (không tự CC chính mình)
+        // 3. Fallback cuối cùng tới FormSubmit (khi FormSubmit hoạt động trở lại)
         const attempts = [
             { to: 'trangnguyen2637@gmail.com', cc: 'lapsport95@gmail.com' },
             { to: 'lapsport95@gmail.com', cc: 'trangnguyen2637@gmail.com' }
