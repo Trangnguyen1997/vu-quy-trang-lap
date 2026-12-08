@@ -3625,13 +3625,13 @@ body::before {
 .rsvp-modal-ring {
     width: 72px;
     height: 72px;
-    background: linear-gradient(135deg, #984b64 0%, #7a344c 100%);
-    border: 2px solid #ecd4dc;
+    background: linear-gradient(135deg, #2e9e66 0%, #1f7a4c 100%);
+    border: 2px solid #a8e6c7;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 10px 22px rgba(122, 52, 76, 0.24);
+    box-shadow: 0 10px 22px rgba(31, 122, 76, 0.28);
     animation: ringPulse 1.8s infinite ease-in-out;
 }
 
@@ -3709,6 +3709,7 @@ body::before {
 /* Biểu tượng và nút trong Modal Confirm trước khi xác nhận */
 .rsvp-confirm-ring {
     background: linear-gradient(135deg, #984b64 0%, #7a344c 100%);
+    border: 2px solid #ecd4dc;
     box-shadow: 0 10px 22px rgba(122, 52, 76, 0.24);
 }
 
