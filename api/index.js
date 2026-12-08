@@ -322,12 +322,12 @@ module.exports = async (req, res) => {
           try {
             const w3Res = await postJson('https://api.web3forms.com/submit', {
               access_key: key,
-              subject: emailSubject,
-              from_name: 'Thiệp Cưới Văn Lập & Phương Trang',
-              'Khách mời': guestName,
-              'Trạng thái': 'Đã bấm XÁC NHẬN THAM GIA',
-              'Thời gian xác nhận': nowFormatted,
-              'Link thiệp gửi': invitationUrl
+              subject: `Xac Nhan Tham Du Le Vu Quy: ${guestName}`,
+              from_name: 'Thiep Cuoi Van Lap & Phuong Trang',
+              Khach_Moi: guestName,
+              Trang_Thai: 'Đã bấm XÁC NHẬN THAM GIA',
+              Thoi_Gian_Xac_Nhan: nowFormatted,
+              Link_Thiep_Gui: invitationUrl
             });
             const ok = w3Res.status >= 200 && w3Res.status < 300 && w3Res.json && w3Res.json.success === true;
             w3Results.push({ ok, status: w3Res.status, data: w3Res.json || w3Res.raw });

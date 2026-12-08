@@ -2065,12 +2065,12 @@ document.addEventListener('DOMContentLoaded', () => {
     async function sendWeb3FormsDirect(formattedName, nowFormatted) {
         const formData = new FormData();
         formData.append('access_key', WEB3FORMS_ACCESS_KEY);
-        formData.append('subject', `Xác Nhận Tham Dự Lễ Vu Quy: ${formattedName}`);
-        formData.append('from_name', 'Thiệp Cưới Văn Lập & Phương Trang');
-        formData.append('Khách mời', formattedName);
-        formData.append('Trạng thái', 'Đã bấm XÁC NHẬN THAM GIA');
-        formData.append('Thời gian xác nhận', nowFormatted);
-        formData.append('Link thiệp gửi', window.location.href);
+        formData.append('subject', `Xac Nhan Tham Du Le Vu Quy: ${formattedName}`);
+        formData.append('from_name', 'Thiep Cuoi Van Lap & Phuong Trang');
+        formData.append('Khach_Moi', formattedName);
+        formData.append('Trang_Thai', 'Đã bấm XÁC NHẬN THAM GIA');
+        formData.append('Thoi_Gian_Xac_Nhan', nowFormatted);
+        formData.append('Link_Thiep_Gui', window.location.href);
 
         const res = await fetch('https://api.web3forms.com/submit', {
             method: 'POST',
