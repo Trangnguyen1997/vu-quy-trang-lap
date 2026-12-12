@@ -688,6 +688,46 @@ module.exports = async (req, res) => {
     }
 
     // 2. Nhóm Anh / Chị
+    // Case bổ sung: Gia đình anh chị / Gia đình anh... / Gia đình chị... -> xưng tụi em
+    if (
+      /(^|[\s,._\-/+])(gia đình|gia dinh|gđ|gd)\s+(anh chị|anh chi|ac)($|[\s,._\-/+])/i.test(rawLower) ||
+      /(^|[\s,._\-/+])(gia dinh|gd)\s+(anh chi|ac)($|[\s,._\-/+])/i.test(nonAccent)
+    ) {
+      return {
+        guestTitle: name,
+        guestPronoun: 'gia đình anh chị',
+        guestPronounCap: 'Gia đình anh chị',
+        couple: 'tụi em',
+        coupleCap: 'Tụi em',
+        ofCouple: 'của tụi em'
+      };
+    }
+    if (
+      /(^|[\s,._\-/+])(gia đình|gia dinh|gđ|gd)\s+anh($|[\s,._\-/+])/i.test(rawLower) ||
+      /(^|[\s,._\-/+])(gia dinh|gd)\s+anh($|[\s,._\-/+])/i.test(nonAccent)
+    ) {
+      return {
+        guestTitle: name,
+        guestPronoun: 'gia đình anh',
+        guestPronounCap: 'Gia đình anh',
+        couple: 'tụi em',
+        coupleCap: 'Tụi em',
+        ofCouple: 'của tụi em'
+      };
+    }
+    if (
+      /(^|[\s,._\-/+])(gia đình|gia dinh|gđ|gd)\s+(chị|chi)($|[\s,._\-/+])/i.test(rawLower) ||
+      /(^|[\s,._\-/+])(gia dinh|gd)\s+chi($|[\s,._\-/+])/i.test(nonAccent)
+    ) {
+      return {
+        guestTitle: name,
+        guestPronoun: 'gia đình chị',
+        guestPronounCap: 'Gia đình chị',
+        couple: 'tụi em',
+        coupleCap: 'Tụi em',
+        ofCouple: 'của tụi em'
+      };
+    }
     if (
       /^(anh chị|anh chi|ac)\b/i.test(rawLower) || /^(anh chị|anh chi|ac)\b/i.test(nonAccent) ||
       /\b(anh chị|anh chi|ac)\b/i.test(rawLower) || /\b(anh chị|anh chi|ac)\b/i.test(nonAccent)

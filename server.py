@@ -116,6 +116,13 @@ class SPAServer(http.server.SimpleHTTPRequestHandler):
                 return {"guest_title": name, "guest_pronoun": "mợ", "guest_pronoun_cap": "Mợ", "couple": "chúng con", "couple_cap": "Chúng con", "of_couple": "của chúng con"}
 
             # 2. Anh / Chị
+            # Case bổ sung: Gia đình anh chị / Gia đình anh... / Gia đình chị... -> xưng tụi em
+            if re.search(r'(^|[\s,._\-/+])(gia đình|gia dinh|gđ|gd)\s+(anh chị|anh chi|ac)($|[\s,._\-/+])', raw_lower) or re.search(r'(^|[\s,._\-/+])(gia dinh|gd)\s+(anh chi|ac)($|[\s,._\-/+])', non_accent):
+                return {"guest_title": name, "guest_pronoun": "gia đình anh chị", "guest_pronoun_cap": "Gia đình anh chị", "couple": "tụi em", "couple_cap": "Tụi em", "of_couple": "của tụi em"}
+            if re.search(r'(^|[\s,._\-/+])(gia đình|gia dinh|gđ|gd)\s+anh($|[\s,._\-/+])', raw_lower) or re.search(r'(^|[\s,._\-/+])(gia dinh|gd)\s+anh($|[\s,._\-/+])', non_accent):
+                return {"guest_title": name, "guest_pronoun": "gia đình anh", "guest_pronoun_cap": "Gia đình anh", "couple": "tụi em", "couple_cap": "Tụi em", "of_couple": "của tụi em"}
+            if re.search(r'(^|[\s,._\-/+])(gia đình|gia dinh|gđ|gd)\s+(chị|chi)($|[\s,._\-/+])', raw_lower) or re.search(r'(^|[\s,._\-/+])(gia dinh|gd)\s+chi($|[\s,._\-/+])', non_accent):
+                return {"guest_title": name, "guest_pronoun": "gia đình chị", "guest_pronoun_cap": "Gia đình chị", "couple": "tụi em", "couple_cap": "Tụi em", "of_couple": "của tụi em"}
             if re.search(r'^(anh chị|anh chi|ac)\b', raw_lower) or re.search(r'^(anh chị|anh chi|ac)\b', non_accent) or re.search(r'\b(anh chị|anh chi|ac)\b', raw_lower):
                 return {"guest_title": name, "guest_pronoun": "anh chị", "guest_pronoun_cap": "Anh chị", "couple": "tụi em", "couple_cap": "Tụi em", "of_couple": "của tụi em"}
             if re.search(r'^(anh)\b', raw_lower) or re.search(r'^(anh)\b', non_accent):
